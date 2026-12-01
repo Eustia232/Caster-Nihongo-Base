@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JLPT N4・N5 模擬試験｜語彙・文法 80 题（可保存进度）</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#2b2f36; --muted:#6b7280;
+    --line:#e5e7eb; --accent:#7c3aed; --accent-soft:#f5f3ff;
+    --ok:#16a34a; --ok-bg:#dcfce7; --ng:#dc2626; --ng-bg:#fee2e2;
+    --warn:#b45309; --warn-bg:#fef3c7;
+    --n5:#1565c0; --n5-bg:#e3f2fd; --n4:#2e7d32; --n4-bg:#e8f5e9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP","Noto Sans SC","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:20px 14px 90px;}
+  header.top{
+    background:linear-gradient(135deg,#4c1d95,#7c3aed 60%,#8b5cf6);
+    color:#fff; border-radius:16px; padding:24px 26px 22px; margin-bottom:16px;
+  }
+  header.top h1{margin:0 0 8px; font-size:24px;}
+  header.top p{margin:3px 0; opacity:.92; font-size:14px;}
+  .jp{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;}
+  section.card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin:16px 0; box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  h2.sect{font-size:19px; margin:26px 0 4px; padding-bottom:8px; border-bottom:2px solid var(--line);}
+  h2.sect .num{display:inline-block; background:var(--accent); color:#fff; border-radius:8px;
+    font-size:13.5px; padding:1px 10px; margin-right:10px; vertical-align:2px;}
+  .secdesc{font-size:14px; color:var(--muted); margin:6px 0 14px;}
+  .secdesc .jp{color:var(--ink);}
+  .qcard{padding:16px 18px;}
+  .qhead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
+  .qno{display:inline-block; background:var(--accent-soft); color:var(--accent);
+    border-radius:8px; padding:0 10px; font-weight:700; font-size:14px;}
+  .badge{display:inline-block; border-radius:6px; padding:0 8px; font-size:12px; font-weight:700;}
+  .bN5{color:var(--n5); background:var(--n5-bg);}
+  .bN4{color:var(--n4); background:var(--n4-bg);}
+  .qsecname{font-size:12.5px; color:var(--muted);}
+  .qtext{font-size:16px; margin:6px 0 12px;}
+  .qtext u{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;}
+  .tmpl{background:#f8fafc; border:1px dashed var(--line); border-radius:10px;
+    padding:10px 14px; font-size:16.5px; margin:6px 0 12px;}
+  .starbig{color:var(--accent); font-weight:700; font-size:18px;}
+  .passage{background:#f8fafc; border:1px solid var(--line); border-radius:10px;
+    padding:12px 16px; font-size:15.5px; margin:8px 0 14px;}
+  .opts{display:grid; gap:8px;}
+  .opt{
+    display:flex; align-items:baseline; gap:10px; text-align:left;
+    background:#fafafa; border:1.5px solid var(--line); border-radius:10px;
+    padding:9px 14px; font-size:15.5px; cursor:pointer; transition:all .12s;
+    font-family:inherit; color:var(--ink); width:100%;
+  }
+  .opt:hover{border-color:var(--accent); background:var(--accent-soft);}
+  .opt.sel{border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 2px var(--accent-soft);}
+  .opt.sel .opt-k{background:var(--accent); color:#fff;}
+  .opt-k{display:inline-block; min-width:24px; text-align:center; border-radius:6px;
+    background:#e5e7eb; color:#4b5563; font-weight:700; font-size:13.5px; padding:0 6px; flex:none;}
+  .opt .opt-sent{display:block; font-size:15px;}
+  .qexp{border-left:4px solid var(--accent); background:var(--accent-soft);
+    border-radius:0 10px 10px 0; padding:10px 14px; margin-top:12px; font-size:14.5px; display:none;}
+  .qexp .good{color:var(--ok); font-weight:700;}
+  .qexp .bad{color:var(--ng); font-weight:700;}
+  .sticky{
+    position:sticky; top:0; z-index:50; background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line); backdrop-filter:blur(6px);
+    padding:10px 14px; margin:0 -14px 14px;
+  }
+  .sticky .row{max-width:920px; margin:0 auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .pill{display:inline-flex; align-items:center; gap:6px; background:#eef2ff; color:#3730a3;
+    border-radius:999px; padding:3px 12px; font-size:13px; font-weight:600;}
+  .timer{font-variant-numeric:tabular-nums; font-weight:700; font-size:15px; color:var(--ink);}
+  .timer.timeup{color:var(--ng);}
+  .timer.low{color:var(--warn);}
+  .btn{
+    display:inline-block; border:none; border-radius:10px; padding:8px 16px;
+    font-size:14.5px; font-weight:600; cursor:pointer; font-family:inherit;
+    background:var(--accent); color:#fff; transition:opacity .12s;
+  }
+  .btn:hover{opacity:.88;}
+  .btn.ghost{background:#f3f4f6; color:var(--ink); border:1px solid var(--line);}
+  .btn.small{padding:4px 12px; font-size:13px; border-radius:8px;}
+  .btn.danger{background:var(--ng);}
+  .navgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(38px,1fr)); gap:5px; margin-top:10px;}
+  .navcell{border:1px solid var(--line); border-radius:7px; background:#fafafa; color:var(--muted);
+    font-size:12px; padding:3px 0; text-align:center; cursor:pointer; font-family:inherit;}
+  .navcell.done{background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:700;}
+  .banner{border-left:4px solid var(--warn); background:var(--warn-bg);
+    border-radius:0 10px 10px 0; padding:12px 16px; margin:14px 0; font-size:14.5px;}
+  .note{border-left:4px solid var(--accent); background:var(--accent-soft);
+    border-radius:0 10px 10px 0; padding:10px 14px; margin:12px 0; font-size:14px;}
+  .score-hero{text-align:center; padding:26px 16px;}
+  .score-hero .big{font-size:52px; font-weight:800; color:var(--accent); line-height:1.1;}
+  .score-hero .big small{font-size:22px; color:var(--muted); font-weight:600;}
+  .score-hero .verdict{font-size:18px; font-weight:700; margin-top:6px;}
+  table.stats{border-collapse:collapse; width:100%; margin:10px 0; font-size:14px;}
+  table.stats th, table.stats td{border:1px solid var(--line); padding:6px 10px; text-align:left;}
+  table.stats th{background:#f3f4f6; white-space:nowrap;}
+  .bar{height:8px; border-radius:4px; background:#e5e7eb; overflow:hidden; min-width:90px;}
+  .bar i{display:block; height:100%; background:var(--accent);}
+  .rev{border-top:1px solid var(--line); padding-top:12px; margin-top:12px;}
+  .rev .opt.picked{border-color:var(--ng); background:var(--ng-bg);}
+  .rev .opt.correct{border-color:var(--ok); background:var(--ok-bg);}
+  .hidden{display:none !important;}
+  .muted{color:var(--muted); font-size:13px;}
+  .histitem{display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:8px 0;}
+  .histitem .date{font-weight:700;}
+  footer.foot{margin-top:30px; text-align:center; color:var(--muted); font-size:12.5px;}
+  @media (max-width:560px){
+    header.top{padding:18px 16px;}
+    .qcard{padding:14px;}
+    .score-hero .big{font-size:40px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1 class="jp">日本語能力試験　模擬テスト（N5・N4）</h1>
+    <p>言語知識（文字・語彙・文法）・全 80 题 ・ 4 选 1 ・ 客观判分</p>
+    <p>主要出题自本词库（words.yaml 520 词）＋ 部分 N5～N4 同水平词；进度自动保存，可分多次完成。</p>
+  </header>
+
+  <!-- 续答提示 -->
+  <div id="resumeBanner" class="banner hidden"></div>
+
+  <!-- 顶部粘性栏 -->
+  <div class="sticky" id="stickyBar">
+    <div class="row">
+      <span class="pill" id="progPill">已答 0 / 80</span>
+      <span class="pill timer" id="timerPill">00:00</span>
+      <label style="font-size:13.5px; display:inline-flex; align-items:center; gap:5px;">
+        <input type="checkbox" id="examModeChk"> 60 分钟考试模式
+      </label>
+      <span style="flex:1"></span>
+      <button class="btn ghost small" id="btnHistory">成绩记录</button>
+      <button class="btn small" id="btnSubmit">解答を送る（交卷）</button>
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <div class="navgrid" id="navGrid" style="flex:1;"></div>
+    </div>
+  </div>
+
+  <!-- 考试视图 -->
+  <div id="viewExam">
+    <section class="card">
+      <h2 style="margin-top:0;">受験案内（考前说明）</h2>
+      <ul style="font-size:14.5px; margin:8px 0 0; padding-left:22px;">
+        <li>共 <b>9 个大题、80 题</b>，每题 4 个选项、<b>唯一正确答案</b>，交卷后自动判分。</li>
+        <li>答题过程中<b>不显示对错</b>；每题可随时修改，也可以中途关闭页面——<b>作答进度会自动保存在浏览器里</b>，下次打开点「继续作答」即可接着做。</li>
+        <li>默认显示累计用时；勾选「60 分钟考试模式」后变为倒计时（到 0 只提示，不强制交卷）。</li>
+        <li>交卷后可查看逐题解析、错题涉及的词库词；成绩会写入「成绩记录」，支持导出 / 导入 JSON 备份。</li>
+      </ul>
+    </section>
+    <div id="examList"></div>
+    <div style="text-align:center; margin:26px 0;">
+      <button class="btn" id="btnSubmit2">解答を送る（交卷）</button>
+      <button class="btn ghost" id="btnReset" style="margin-left:8px;">重新开始</button>
+    </div>
+  </div>
+
+  <!-- 结果视图 -->
+  <div id="viewResult" class="hidden"></div>
+
+  <!-- 历史视图 -->
+  <div id="viewHistory" class="hidden"></div>
+
+  <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+  <footer class="foot">
+    题库来源：data_store/words.yaml ＋ docs/vocab-synonyms.md ＋ docs/vocab-examples.md ＋ 文章练习集附录（词库外 N5～N4 词）<br>
+    成绩仅保存在本机浏览器 localStorage（file://），请定期「导出记录 JSON」备份到本文件夹。
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ============================== 题库数据 ============================== */
+const EXAM = {
+ "version": 1,
+ "total": 80,
+ "passNote": "参考线：≥80% 优秀（N4 合格圈）｜≥60% 合格｜<60% 建议回词库复习",
+ "examMinutes": 60,
+ "sections": [
+  {
+   "id": "s1",
+   "name": "問題1",
+   "kind": "漢字読み",
+   "desc": "下線の漢字の読み方として最もよいものを、一つ選びなさい。｜选出划线汉字的正确读音。"
+  },
+  {
+   "id": "s2",
+   "name": "問題2",
+   "kind": "表記",
+   "desc": "下線のかなに合う漢字を、一つ選びなさい。｜选出与划线假名对应的正确汉字。"
+  },
+  {
+   "id": "s3",
+   "name": "問題3",
+   "kind": "文脈規定",
+   "desc": "＿＿に入る言葉として最もよいものを、一つ選びなさい。｜选出填入句中最合适的词。"
+  },
+  {
+   "id": "s4",
+   "name": "問題4",
+   "kind": "言い換え類義",
+   "desc": "下線の言葉に意味が最も近いものを、一つ選びなさい。｜选出与划线词意思最接近的表达。"
+  },
+  {
+   "id": "s5",
+   "name": "問題5",
+   "kind": "用法",
+   "desc": "次の言葉の使い方として最もよいものを、一つ選びなさい。｜选出该词使用正确的句子。"
+  },
+  {
+   "id": "s6",
+   "name": "問題6",
+   "kind": "助詞",
+   "desc": "＿＿に入る助詞として最もよいものを、一つ選びなさい。｜选出正确的助词。"
+  },
+  {
+   "id": "s7",
+   "name": "問題7",
+   "kind": "文法形式",
+   "desc": "＿＿に入る文法語として最もよいものを、一つ選びなさい。｜选出正确的语法形式／接续。"
+  },
+  {
+   "id": "s8",
+   "name": "問題8",
+   "kind": "組み立て",
+   "desc": "次の文の並び順を考えて、★に入るものを一つ選びなさい。｜考虑句子顺序，选出应放在★处的成分。"
+  },
+  {
+   "id": "s9",
+   "name": "問題9",
+   "kind": "短文完形",
+   "desc": "短文を読んで、（　）に入る最もよいものを一つ選びなさい。｜读短文选出填空的正确项，最后一题为内容理解。"
+  }
+ ],
+ "passage": "　八月二十日（はつか）、私は妹と近所の夏祭り（1）行きました。妹は初めての浴衣を着て、とてもよく（2）いました。祭りは午後六時（3）始まりました。広い会場には大勢の人がいて、とても賑やかでした。二人でおにぎりを食べたり、お菓子を買ったりしました。九時ごろ、（4）空に大きな花火が上がりました。「きれい！」と妹は何度も言いました。帰り道、妹は「来年もまた来たい」と言って、笑顔でした。",
+ "questions": [
+  {
+   "n": 1,
+   "sec": "s1",
+   "lvl": "N5",
+   "q": "駅の前に新しい<u>郵便局</u>が出来ました。",
+   "opts": [
+    "ようびんきょく",
+    "ゆうびんきょく",
+    "ゆうびんごく",
+    "ゆびんきょく"
+   ],
+   "ans": 1,
+   "exp": "郵便局＝ゆうびんきょく。「郵」读 ゆう、「局」读 きょく（不是ごく）。",
+   "word": {
+    "kanji": "郵便局",
+    "kana": "ゆうびんきょく",
+    "meaning": "邮局"
+   }
+  },
+  {
+   "n": 2,
+   "sec": "s1",
+   "lvl": "N5",
+   "q": "友達と<u>喫茶店</u>でお茶を飲みました。",
+   "opts": [
+    "きっさでん",
+    "きさてん",
+    "きっさてん",
+    "けっさてん"
+   ],
+   "ans": 2,
+   "exp": "喫茶店＝きっさてん。「喫」带促音（きっ），「店」读 てん（不是でん）。",
+   "word": {
+    "kanji": "喫茶店",
+    "kana": "きっさてん",
+    "meaning": "咖啡馆；茶室"
+   }
+  },
+  {
+   "n": 3,
+   "sec": "s1",
+   "lvl": "N5",
+   "q": "大阪まで<u>新幹線</u>で行きました。",
+   "opts": [
+    "しんかんぜん",
+    "しんがんせん",
+    "しんかんせん",
+    "じんかんせん"
+   ],
+   "ans": 2,
+   "exp": "新幹線＝しんかんせん。三个字都读清音，没有浊音或半浊音。",
+   "word": {
+    "kanji": "新幹線",
+    "kana": "しんかんせん",
+    "meaning": "新干线（日本高速铁路）"
+   }
+  },
+  {
+   "n": 4,
+   "sec": "s1",
+   "lvl": "N5",
+   "q": "<u>冷蔵庫</u>にジュースと卵があります。",
+   "opts": [
+    "れいぞうこ",
+    "れいそうこ",
+    "れいぞんこ",
+    "れいじょうこ"
+   ],
+   "ans": 0,
+   "exp": "冷蔵庫＝れいぞうこ。「蔵」读 ぞう（不是そう／ぞん）。",
+   "word": {
+    "kanji": "冷蔵庫",
+    "kana": "れいぞうこ",
+    "meaning": "冰箱"
+   }
+  },
+  {
+   "n": 5,
+   "sec": "s1",
+   "lvl": "N4",
+   "q": "<u>電子レンジ</u>でご飯を温めます。",
+   "opts": [
+    "でんしれんず",
+    "でんじれんじ",
+    "でんしせんじ",
+    "でんしれんじ"
+   ],
+   "ans": 3,
+   "exp": "電子レンジ＝でんしれんじ。「子」读 し；「レンジ」是 れんじ。",
+   "word": {
+    "kanji": "電子レンジ",
+    "kana": "でんしれんじ",
+    "meaning": "微波炉"
+   }
+  },
+  {
+   "n": 6,
+   "sec": "s1",
+   "lvl": "N5",
+   "q": "日曜日、子どもを<u>動物園</u>へ連れて行きます。",
+   "opts": [
+    "どうぶつえん",
+    "どうぶえん",
+    "どうもつえん",
+    "とうぶつえん"
+   ],
+   "ans": 0,
+   "exp": "動物園＝どうぶつえん。「物」读 ぶつ、「園」读 えん。",
+   "word": {
+    "kanji": "動物園",
+    "kana": "どうぶつえん",
+    "meaning": "动物园"
+   }
+  },
+  {
+   "n": 7,
+   "sec": "s1",
+   "lvl": "N4",
+   "q": "父は新しい<u>腕時計</u>を買いました。",
+   "opts": [
+    "うでどけい",
+    "うでとけい",
+    "あしとけい",
+    "うでどけつ"
+   ],
+   "ans": 0,
+   "exp": "腕時計＝うでどけい。「腕」うで＋「時計」とけい，连浊后读 どけい。",
+   "word": {
+    "kanji": "腕時計",
+    "kana": "うでどけい",
+    "meaning": "手表"
+   }
+  },
+  {
+   "n": 8,
+   "sec": "s1",
+   "lvl": "N5",
+   "q": "母の誕生日は十月<u>一日</u>です。",
+   "opts": [
+    "いちついたち",
+    "いちにち",
+    "ふつか",
+    "ついたち"
+   ],
+   "ans": 3,
+   "exp": "日期特读：一日＝ついたち（每月一号）。「いちにち」是「一天」的意思，不能当日期读。",
+   "word": {
+    "kanji": "一日",
+    "kana": "ついたち",
+    "meaning": "一号；每月第一天"
+   }
+  },
+  {
+   "n": 9,
+   "sec": "s1",
+   "lvl": "N5",
+   "q": "会議は今月<u>八日</u>から始まります。",
+   "opts": [
+    "やっか",
+    "よっか",
+    "はっか",
+    "ようか"
+   ],
+   "ans": 3,
+   "exp": "日期特读：八日＝ようか。「よっか」是四日，「はっか」「やっか」都不是日期读法。",
+   "word": {
+    "kanji": "八日",
+    "kana": "ようか",
+    "meaning": "八日；八天"
+   }
+  },
+  {
+   "n": 10,
+   "sec": "s1",
+   "lvl": "N4",
+   "q": "支払いは毎月<u>二十日</u>までです。",
+   "opts": [
+    "はつか",
+    "にじゅうにち",
+    "ふつか",
+    "はたち"
+   ],
+   "ans": 0,
+   "exp": "日期特读：二十日＝はつか。「はたち」是「二十歳（20 岁）」的读法。",
+   "word": {
+    "kanji": "二十日",
+    "kana": "はつか",
+    "meaning": "二十日；二十天"
+   }
+  },
+  {
+   "n": 11,
+   "sec": "s2",
+   "lvl": "N5",
+   "q": "駅前の店で新しい<u>ふく</u>を買いました。",
+   "opts": [
+    "靴下",
+    "洋服",
+    "着物",
+    "服"
+   ],
+   "ans": 3,
+   "exp": "ふく＝服。洋服（ようふく）、着物（きもの）、靴下（くつした）的读音都与 ふく 不同。",
+   "word": {
+    "kanji": "服",
+    "kana": "ふく",
+    "meaning": "衣服；服装"
+   }
+  },
+  {
+   "n": 12,
+   "sec": "s2",
+   "lvl": "N5",
+   "q": "この<u>とけい</u>は古いですが、まだ動きます。",
+   "opts": [
+    "時刻",
+    "時間",
+    "時代",
+    "時計"
+   ],
+   "ans": 3,
+   "exp": "とけい＝時計。時間（じかん）、時代（じだい）、時刻（じこく）读音都不同。",
+   "word": {
+    "kanji": "時計",
+    "kana": "とけい",
+    "meaning": "钟表；手表"
+   }
+  },
+  {
+   "n": 13,
+   "sec": "s2",
+   "lvl": "N5",
+   "q": "田舎のおばあさんに長い<u>てがみ</u>を書きました。",
+   "opts": [
+    "切手",
+    "手袋",
+    "手紙",
+    "封筒"
+   ],
+   "ans": 2,
+   "exp": "てがみ＝手紙。手袋（てぶくろ）虽然同样以「手」开头，读音不同。",
+   "word": {
+    "kanji": "手紙",
+    "kana": "てがみ",
+    "meaning": "信；信件"
+   }
+  },
+  {
+   "n": 14,
+   "sec": "s2",
+   "lvl": "N5",
+   "q": "郵便局で<u>きって</u>を十枚買いました。",
+   "opts": [
+    "封筒",
+    "切符",
+    "葉書",
+    "切手"
+   ],
+   "ans": 3,
+   "exp": "きって＝切手。切符（きっぷ）、葉書（はがき）、封筒（ふうとう）读音都不同。",
+   "word": {
+    "kanji": "切手",
+    "kana": "きって",
+    "meaning": "邮票"
+   }
+  },
+  {
+   "n": 15,
+   "sec": "s2",
+   "lvl": "N5",
+   "q": "部屋が汚いので、<u>そうじ</u>をします。",
+   "opts": [
+    "掃除",
+    "洗濯",
+    "選択",
+    "相談"
+   ],
+   "ans": 0,
+   "exp": "そうじ＝掃除。洗濯・選択 都读 せんたく，相談 读 そうだん——只有「掃除」与 そうじ 对应。",
+   "word": {
+    "kanji": "掃除",
+    "kana": "そうじ",
+    "meaning": "打扫、扫除"
+   }
+  },
+  {
+   "n": 16,
+   "sec": "s2",
+   "lvl": "N4",
+   "q": "今月は仕事が多くて、<u>ざんぎょう</u>が続いています。",
+   "opts": [
+    "就業",
+    "産業",
+    "残業",
+    "実習"
+   ],
+   "ans": 2,
+   "exp": "ざんぎょう＝残業。産業（さんぎょう）、就業（しゅうぎょう）、実習（じっしゅう）读音都不同。",
+   "word": {
+    "kanji": "残業",
+    "kana": "ざんぎょう",
+    "meaning": "加班"
+   }
+  },
+  {
+   "n": 17,
+   "sec": "s2",
+   "lvl": "N4",
+   "q": "おばあさんは庭で<u>ふとん</u>を干しています。",
+   "opts": [
+    "席",
+    "毛布",
+    "床",
+    "布団"
+   ],
+   "ans": 3,
+   "exp": "ふとん＝布団。毛布（もうふ）、床（ゆか）、席（せき）读音都不同。",
+   "word": {
+    "kanji": "布団",
+    "kana": "ふとん",
+    "meaning": "被子；被褥"
+   }
+  },
+  {
+   "n": 18,
+   "sec": "s2",
+   "lvl": "N5",
+   "q": "駅員さんは道を尋ねたら、とても<u>しんせつ</u>でした。",
+   "opts": [
+    "真面目",
+    "丁寧",
+    "親切",
+    "静か"
+   ],
+   "ans": 2,
+   "exp": "しんせつ＝親切。丁寧（ていねい）、真面目（まじめ）、静か（しずか）读音都不同。",
+   "word": {
+    "kanji": "親切",
+    "kana": "しんせつ",
+    "meaning": "亲切的、热心的"
+   }
+  },
+  {
+   "n": 19,
+   "sec": "s3",
+   "lvl": "N5",
+   "q": "毎晩寝る前に、歯を＿＿。",
+   "opts": [
+    "貼ります",
+    "洗います",
+    "消します",
+    "磨きます"
+   ],
+   "ans": 3,
+   "exp": "歯を磨く＝刷牙，是固定搭配（V4）。磨く＝摩擦使之干净；洗う＝用水洗；消す＝关掉；貼る＝粘贴。",
+   "word": {
+    "kanji": "磨く",
+    "kana": "みがく",
+    "meaning": "刷（牙）；打磨；磨练"
+   }
+  },
+  {
+   "n": 20,
+   "sec": "s3",
+   "lvl": "N4",
+   "q": "旅行で写真をたくさん＿＿。",
+   "opts": [
+    "置きました",
+    "取りました",
+    "探しました",
+    "撮りました"
+   ],
+   "ans": 3,
+   "exp": "写真を撮る。「写真を取る」是典型错字（V8）：撮る＝拍照录像；取る＝拿、取得。",
+   "word": {
+    "kanji": "撮る",
+    "kana": "とる",
+    "meaning": "拍摄（照片）；录像"
+   }
+  },
+  {
+   "n": 21,
+   "sec": "s3",
+   "lvl": "N5",
+   "q": "暑いので、窓を＿＿ください。",
+   "opts": [
+    "開いて",
+    "閉めて",
+    "開けて",
+    "閉まって"
+   ],
+   "ans": 2,
+   "exp": "窓を開ける（他动词带を）。開く・閉まる 是自动词，不能带「窓を」（V5 自他对应）。",
+   "word": {
+    "kanji": "開ける",
+    "kana": "あける",
+    "meaning": "打开；开启；开业"
+   }
+  },
+  {
+   "n": 22,
+   "sec": "s3",
+   "lvl": "N4",
+   "q": "図書館で本を二冊＿＿、今週中に返します。",
+   "opts": [
+    "借りました",
+    "貸しました",
+    "送りました",
+    "売りました"
+   ],
+   "ans": 0,
+   "exp": "後句「返します（要还）」说明是借入＝借りる（V15）。貸す＝借出；借りる＝借入。",
+   "word": {
+    "kanji": "借りる",
+    "kana": "かりる",
+    "meaning": "借"
+   }
+  },
+  {
+   "n": 23,
+   "sec": "s3",
+   "lvl": "N4",
+   "q": "わたしの家から駅までは、歩いて二十分＿＿。",
+   "opts": [
+    "使います",
+    "掛かります",
+    "働きます",
+    "走ります"
+   ],
+   "ans": 1,
+   "exp": "時間が掛かる＝客观花费时间（自动词，V31）。使う 是「主动使用」（他动词）。",
+   "word": {
+    "kanji": "掛かる",
+    "kana": "かかる",
+    "meaning": "挂；花费（时间、金钱）"
+   }
+  },
+  {
+   "n": 24,
+   "sec": "s3",
+   "lvl": "N5",
+   "q": "病気なので、今日は会社を＿＿。",
+   "opts": [
+    "働きます",
+    "休みます",
+    "出かけます",
+    "遅刻します"
+   ],
+   "ans": 1,
+   "exp": "会社を休む＝请假不去上班（V44）。遅刻 只表示「迟到」这一瞬间，不用于整天不去。",
+   "word": {
+    "kanji": "休む",
+    "kana": "やすむ",
+    "meaning": "休息；请假；停业"
+   }
+  },
+  {
+   "n": 25,
+   "sec": "s3",
+   "lvl": "N4",
+   "q": "妹は家で猫を二匹＿＿います。",
+   "opts": [
+    "使って",
+    "売って",
+    "飼って",
+    "待って"
+   ],
+   "ans": 2,
+   "exp": "猫を飼う＝养猫（V38）。買う・飼う 同音（かう），但「养动物」必须写飼う。",
+   "word": {
+    "kanji": "飼う",
+    "kana": "かう",
+    "meaning": "饲养；养（动物）"
+   }
+  },
+  {
+   "n": 26,
+   "sec": "s3",
+   "lvl": "N4",
+   "q": "晴れた日に、シーツを＿＿します。",
+   "opts": [
+    "掃除",
+    "洗濯",
+    "料理",
+    "旅行"
+   ],
+   "ans": 1,
+   "exp": "洗衣服（シーツ＝床单）用洗濯；打扫空间才用掃除（V4）。中文都说「洗／打扫」，日语分工明确。",
+   "word": {
+    "kanji": "洗濯",
+    "kana": "せんたく",
+    "meaning": "洗衣服"
+   }
+  },
+  {
+   "n": 27,
+   "sec": "s3",
+   "lvl": "N5",
+   "q": "授業で分からないところがあって、先生に＿＿をしました。",
+   "opts": [
+    "質問",
+    "予定",
+    "残業",
+    "紹介"
+   ],
+   "ans": 0,
+   "exp": "分からない→先生に質問する（V9）。質問＝提问；答え・答える 才是回答。",
+   "word": {
+    "kanji": "質問",
+    "kana": "しつもん",
+    "meaning": "问题；提问"
+   }
+  },
+  {
+   "n": 28,
+   "sec": "s3",
+   "lvl": "N5",
+   "q": "寒いので、厚いコートを＿＿。",
+   "opts": [
+    "履きました",
+    "着ました",
+    "被りました",
+    "脱ぎました"
+   ],
+   "ans": 1,
+   "exp": "上身衣物用 着る；鞋袜用 履く・穿く；帽子用 被る（V28）。",
+   "word": {
+    "kanji": "着る",
+    "kana": "きる",
+    "meaning": "穿（上身衣物）"
+   }
+  },
+  {
+   "n": 29,
+   "sec": "s4",
+   "lvl": "N5",
+   "q": "先生に日本語を<u>習って</u>います。",
+   "opts": [
+    "勉強して",
+    "教えて",
+    "待って",
+    "消して"
+   ],
+   "ans": 0,
+   "exp": "習う≈勉強する・学ぶ（V2）。習う 强调「向人学」；教える 是「教」。",
+   "word": {
+    "kanji": "習う",
+    "kana": "ならう",
+    "meaning": "学习；（向人）学"
+   }
+  },
+  {
+   "n": 30,
+   "sec": "s4",
+   "lvl": "N4",
+   "q": "東京のような<u>都会</u>に住みたいです。",
+   "opts": [
+    "村",
+    "田舎",
+    "都市",
+    "町"
+   ],
+   "ans": 2,
+   "exp": "都会≈都市（N2 辨析）。田舎・村 是乡下，町 是小城镇。",
+   "word": {
+    "kanji": "都会",
+    "kana": "とかい",
+    "meaning": "城市；都市"
+   }
+  },
+  {
+   "n": 31,
+   "sec": "s4",
+   "lvl": "N5",
+   "q": "時間がありませんから、<u>少し</u>待ってください。",
+   "opts": [
+    "たくさん",
+    "ちょっと",
+    "全部",
+    "じゅうぶん"
+   ],
+   "ans": 1,
+   "exp": "少し＝ちょっと（N5 高频词库外词）。たくさん＝很多、全部＝全部。",
+   "word": {
+    "kanji": "少し",
+    "kana": "すこし",
+    "meaning": "一点；少许；稍微"
+   }
+  },
+  {
+   "n": 32,
+   "sec": "s4",
+   "lvl": "N4",
+   "q": "明日は<u>必ず</u>来ます。",
+   "opts": [
+    "たぶん",
+    "絶対に",
+    "ときどき",
+    "あまり"
+   ],
+   "ans": 1,
+   "exp": "必ず＝絶対に（一定）。たぶん＝大概、ときどき＝有时、あまり＋否定＝不太。",
+   "word": {
+    "kanji": "必ず",
+    "kana": "かならず",
+    "meaning": "一定，必定"
+   }
+  },
+  {
+   "n": 33,
+   "sec": "s4",
+   "lvl": "N4",
+   "q": "今週は<u>暇</u>ですから、遊びに来てください。",
+   "opts": [
+    "時間がある",
+    "忙しい",
+    "眠い",
+    "大変"
+   ],
+   "ans": 0,
+   "exp": "暇＝有空、时间宽裕（V44），不是「休息」；反义词是 忙しい。",
+   "word": {
+    "kanji": "暇",
+    "kana": "ひま",
+    "meaning": "空闲；闲暇"
+   }
+  },
+  {
+   "n": 34,
+   "sec": "s4",
+   "lvl": "N5",
+   "q": "これから買い物に<u>出かけます</u>。",
+   "opts": [
+    "家にいます",
+    "外へ行きます",
+    "寝ます",
+    "帰ります"
+   ],
+   "ans": 1,
+   "exp": "出かける＝出门、外出（V30），重点在「离开家去外面」。",
+   "word": {
+    "kanji": "出かける",
+    "kana": "でかける",
+    "meaning": "外出；出门"
+   }
+  },
+  {
+   "n": 35,
+   "sec": "s4",
+   "lvl": "N4",
+   "q": "もう時間です。<u>急いで</u>ください。",
+   "opts": [
+    "だんだん",
+    "ゆっくり",
+    "早く",
+    "まっすぐ"
+   ],
+   "ans": 2,
+   "exp": "急ぐ＝抓紧、赶时间→早く（快一点）。ゆっくり＝慢慢来，正好相反。",
+   "word": {
+    "kanji": "急ぐ",
+    "kana": "いそぐ",
+    "meaning": "急忙；赶紧"
+   }
+  },
+  {
+   "n": 36,
+   "sec": "s4",
+   "lvl": "N4",
+   "q": "姉はいつも家で<u>おしゃべり</u>しています。",
+   "opts": [
+    "歌って",
+    "話して",
+    "聞いて",
+    "読んで"
+   ],
+   "ans": 1,
+   "exp": "おしゃべり＝闲聊、多嘴（V10），核心是「说话」。",
+   "word": {
+    "kanji": "",
+    "kana": "おしゃべり",
+    "meaning": "聊天、闲谈"
+   }
+  },
+  {
+   "n": 37,
+   "sec": "s5",
+   "lvl": "N4",
+   "q": "「<b>撮る</b>」の使い方として最もよいものを、一つ選びなさい。",
+   "opts": [
+    "傘を撮ってから、出かけた。",
+    "公園で花の写真を撮った。",
+    "新しい辞書を撮りました。",
+    "部屋を撮って掃除します。"
+   ],
+   "ans": 1,
+   "exp": "撮る 只用于拍照、录像（V8）。傘・辞書・部屋 都不能「撮」。",
+   "word": {
+    "kanji": "撮る",
+    "kana": "とる",
+    "meaning": "拍摄（照片）；录像"
+   }
+  },
+  {
+   "n": 38,
+   "sec": "s5",
+   "lvl": "N4",
+   "q": "「<b>磨く</b>」の使い方として最もよいものを、一つ選びなさい。",
+   "opts": [
+    "写真を磨いて見せました。",
+    "汚れた服を磨きました。",
+    "庭の花を磨いてください。",
+    "毎晩歯を磨いてから寝ます。"
+   ],
+   "ans": 3,
+   "exp": "磨く＝摩擦使之干净（歯・靴）或磨练本领（V4）。衣服用洗う；花、照片不能磨。",
+   "word": {
+    "kanji": "磨く",
+    "kana": "みがく",
+    "meaning": "刷（牙）；打磨；磨练"
+   }
+  },
+  {
+   "n": 39,
+   "sec": "s5",
+   "lvl": "N4",
+   "q": "「<b>洗濯</b>」の使い方として最もよいものを、一つ選びなさい。",
+   "opts": [
+    "日曜日、シーツを洗濯しました。",
+    "部屋を洗濯してきれいになりました。",
+    "歯を洗濯しなさい。",
+    "町を洗濯したことがあります。"
+   ],
+   "ans": 0,
+   "exp": "洗濯 只指洗衣服、床单等（V4）。打扫房间用掃除，刷牙用磨く。",
+   "word": {
+    "kanji": "洗濯",
+    "kana": "せんたく",
+    "meaning": "洗衣服"
+   }
+  },
+  {
+   "n": 40,
+   "sec": "s5",
+   "lvl": "N4",
+   "q": "「<b>聞こえる</b>」の使い方として最もよいものを、一つ選びなさい。",
+   "opts": [
+    "駅で道を聞こえました。",
+    "新しい歌を聞こえました。",
+    "外で子どもの声が聞こえる。",
+    "テレビの音を聞こえてください。"
+   ],
+   "ans": 2,
+   "exp": "聞こえる 是自动词、非意志：「声音自然传进耳朵」（V9）。主动去听、去问要用他动词 聞く。",
+   "word": {
+    "kanji": "聞こえる",
+    "kana": "きこえる",
+    "meaning": "听得见；能听到"
+   }
+  },
+  {
+   "n": 41,
+   "sec": "s5",
+   "lvl": "N4",
+   "q": "「<b>要る</b>」の使い方として最もよいものを、一つ選びなさい。",
+   "opts": [
+    "友達に傘を要ってあげました。",
+    "スーパーで野菜を要りました。",
+    "旅行にはお金が要ります。",
+    "部屋で音楽を要っています。"
+   ],
+   "ans": 2,
+   "exp": "要る＝「需要、必要」（自动词，〜が要る，V31）。买东西、借东西用 買う・借りる。",
+   "word": {
+    "kanji": "要る",
+    "kana": "いる",
+    "meaning": "需要；必要"
+   }
+  },
+  {
+   "n": 42,
+   "sec": "s5",
+   "lvl": "N4",
+   "q": "「<b>泊まる</b>」の使い方として最もよいものを、一つ選びなさい。",
+   "opts": [
+    "バスを泊まってから帰りました。",
+    "大阪でホテルに泊まりました。",
+    "荷物をホテルに泊まった。",
+    "写真に泊まりたいです。"
+   ],
+   "ans": 1,
+   "exp": "泊まる＝住宿，句型「〜に泊まる」（V6）。B、C 的助词与对象都不对。",
+   "word": {
+    "kanji": "泊まる",
+    "kana": "とまる",
+    "meaning": "住宿；过夜"
+   }
+  },
+  {
+   "n": 43,
+   "sec": "s5",
+   "lvl": "N5",
+   "q": "「<b>着る</b>」の使い方として最もよいものを、一つ選びなさい。",
+   "opts": [
+    "新しい帽子を着ました。",
+    "玄関で靴を着ました。",
+    "寒いのでコートを着ました。",
+    "めがねを着てください。"
+   ],
+   "ans": 2,
+   "exp": "上身衣物（コート・シャツ）用 着る（V28）。鞋袜＝履く・穿く，帽子＝被る，眼镜＝掛ける。",
+   "word": {
+    "kanji": "着る",
+    "kana": "きる",
+    "meaning": "穿（上身衣物）"
+   }
+  },
+  {
+   "n": 44,
+   "sec": "s5",
+   "lvl": "N4",
+   "q": "「<b>見学</b>」の使い方として最もよいものを、一つ選びなさい。",
+   "opts": [
+    "辞書を見学しました。",
+    "写真を見学したいです。",
+    "傘を見学に行きました。",
+    "工場を見学して、勉強になりました。"
+   ],
+   "ans": 3,
+   "exp": "見学＝到现场参观学习（工場・授業など，V1）。对伞、字典这类「物品」不能用。",
+   "word": {
+    "kanji": "見学",
+    "kana": "けんがく",
+    "meaning": "参观、考察"
+   }
+  },
+  {
+   "n": 45,
+   "sec": "s6",
+   "lvl": "N5",
+   "q": "机の上＿＿本が三冊あります。",
+   "opts": [
+    "を",
+    "が",
+    "に",
+    "で"
+   ],
+   "ans": 2,
+   "exp": "存在句「〜の上に〜がある」：存在地点用 に。"
+  },
+  {
+   "n": 46,
+   "sec": "s6",
+   "lvl": "N5",
+   "q": "毎日、バス＿＿会社へ行きます。",
+   "opts": [
+    "で",
+    "に",
+    "を",
+    "へ"
+   ],
+   "ans": 0,
+   "exp": "交通手段（乘什么车）用 で：バスで行く。"
+  },
+  {
+   "n": 47,
+   "sec": "s6",
+   "lvl": "N5",
+   "q": "これは私＿＿作ったケーキです。",
+   "opts": [
+    "を",
+    "が",
+    "に",
+    "は"
+   ],
+   "ans": 1,
+   "exp": "定语从句（连体修饰节）里的主语用 が：私が作ったケーキ。句中不能用 は。"
+  },
+  {
+   "n": 48,
+   "sec": "s6",
+   "lvl": "N5",
+   "q": "友達＿＿一緒に映画を見ました。",
+   "opts": [
+    "が",
+    "に",
+    "を",
+    "と"
+   ],
+   "ans": 3,
+   "exp": "「和…一起」用 と：友達と一緒に。"
+  },
+  {
+   "n": 49,
+   "sec": "s6",
+   "lvl": "N4",
+   "q": "九時＿＿帰ってください。",
+   "opts": [
+    "まで",
+    "までに",
+    "に",
+    "から"
+   ],
+   "ans": 1,
+   "exp": "までに＝在…之前（期限）。「〜てください」的动作要在期限前完成，所以用 までに；まで 表示动作一直持续到九点，意思不通。"
+  },
+  {
+   "n": 50,
+   "sec": "s6",
+   "lvl": "N5",
+   "q": "駅前＿＿新しい店が出来ました。",
+   "opts": [
+    "で",
+    "に",
+    "を",
+    "が"
+   ],
+   "ans": 1,
+   "exp": "「〜に〜が出来る」：新事物出现的场所用 に。"
+  },
+  {
+   "n": 51,
+   "sec": "s6",
+   "lvl": "N4",
+   "q": "橋＿＿渡って、駅へ行きます。",
+   "opts": [
+    "が",
+    "に",
+    "で",
+    "を"
+   ],
+   "ans": 3,
+   "exp": "を 的特殊用法：表示移动经过的场所（橋を渡る、道を歩く）。"
+  },
+  {
+   "n": 52,
+   "sec": "s6",
+   "lvl": "N5",
+   "q": "教室＿＿音楽が聞こえます。",
+   "opts": [
+    "を",
+    "から",
+    "に",
+    "が"
+   ],
+   "ans": 1,
+   "exp": "声音的来源用 から：教室から音楽が聞こえる。"
+  },
+  {
+   "n": 53,
+   "sec": "s6",
+   "lvl": "N5",
+   "q": "これから家＿＿帰ります。",
+   "opts": [
+    "へ",
+    "を",
+    "で",
+    "が"
+   ],
+   "ans": 0,
+   "exp": "移动方向用 へ（家へ帰る）。本题选项中没有 に，唯一正确答案是 へ。"
+  },
+  {
+   "n": 54,
+   "sec": "s6",
+   "lvl": "N4",
+   "q": "今日は昨日＿＿暑いです。",
+   "opts": [
+    "より",
+    "から",
+    "まで",
+    "ほど"
+   ],
+   "ans": 0,
+   "exp": "比较的基准用 より：Aは Bより〜。"
+  },
+  {
+   "n": 55,
+   "sec": "s6",
+   "lvl": "N5",
+   "q": "風邪＿＿引いたので、休みました。",
+   "opts": [
+    "を",
+    "が",
+    "に",
+    "で"
+   ],
+   "ans": 0,
+   "exp": "固定搭配：風邪を引く（感冒）。"
+  },
+  {
+   "n": 56,
+   "sec": "s6",
+   "lvl": "N5",
+   "q": "九時から五時＿＿働きます。",
+   "opts": [
+    "で",
+    "に",
+    "から",
+    "まで"
+   ],
+   "ans": 3,
+   "exp": "「から〜まで」表示时间范围：从九点工作到五点。"
+  },
+  {
+   "n": 57,
+   "sec": "s7",
+   "lvl": "N4",
+   "q": "わたしは去年、京都へ行った＿＿があります。",
+   "opts": [
+    "もの",
+    "こと",
+    "はず",
+    "ため"
+   ],
+   "ans": 1,
+   "exp": "「〜たことがある」表示经历。もの・はず・ため 都不能接在た形后构成这个句型。"
+  },
+  {
+   "n": 58,
+   "sec": "s7",
+   "lvl": "N4",
+   "q": "音楽を聞き＿＿、宿題をします。",
+   "opts": [
+    "ので",
+    "まま",
+    "ながら",
+    "から"
+   ],
+   "ans": 2,
+   "exp": "「〜ながら」表示同一主体同时做两件事：聞きながら。"
+  },
+  {
+   "n": 59,
+   "sec": "s7",
+   "lvl": "N4",
+   "q": "ここで写真を＿＿もいいですか。",
+   "opts": [
+    "撮った",
+    "撮り",
+    "撮る",
+    "撮って"
+   ],
+   "ans": 3,
+   "exp": "「〜てもいいですか」请求许可，前接て形：撮ってもいいですか。"
+  },
+  {
+   "n": 60,
+   "sec": "s7",
+   "lvl": "N4",
+   "q": "明日早く出かけるので、起き＿＿なりません。",
+   "opts": [
+    "なかった",
+    "なくて",
+    "ないで",
+    "なくては"
+   ],
+   "ans": 3,
+   "exp": "「〜なくてはなりません」＝必须（N4）。起きなくてはなりません。"
+  },
+  {
+   "n": 61,
+   "sec": "s7",
+   "lvl": "N5",
+   "q": "田中さんはピアノ＿＿できます。",
+   "opts": [
+    "が",
+    "を",
+    "に",
+    "で"
+   ],
+   "ans": 0,
+   "exp": "「〜ができます」表示能力，对象用 が。"
+  },
+  {
+   "n": 62,
+   "sec": "s7",
+   "lvl": "N4",
+   "q": "ここは病院ですから、たばこを吸っ＿＿いけません。",
+   "opts": [
+    "たら",
+    "ても",
+    "でも",
+    "ては"
+   ],
+   "ans": 3,
+   "exp": "「〜てはいけません」表示禁止（不可以）。吸ってはいけません。"
+  },
+  {
+   "n": 63,
+   "sec": "s7",
+   "lvl": "N5",
+   "q": "ご飯を食べ＿＿から、運動します。",
+   "opts": [
+    "を",
+    "で",
+    "に",
+    "て"
+   ],
+   "ans": 3,
+   "exp": "「〜てから」表示做完一件事之后再做另一件：食べてから。"
+  },
+  {
+   "n": 64,
+   "sec": "s7",
+   "lvl": "N4",
+   "q": "忘れない＿＿、メモをしておきます。",
+   "opts": [
+    "たら",
+    "みたいに",
+    "そうに",
+    "ように"
+   ],
+   "ans": 3,
+   "exp": "「〜ように」表示目的、心愿（为了不忘记）。忘れないように。"
+  },
+  {
+   "n": 65,
+   "sec": "s7",
+   "lvl": "N4",
+   "q": "パーティーの前にもっと料理を作っ＿＿います。",
+   "opts": [
+    "てみき",
+    "てあり",
+    "ておき",
+    "ていき"
+   ],
+   "ans": 2,
+   "exp": "「〜ておく」＝提前做好准备：作っておきます。てあり・てみき 是错误形式。"
+  },
+  {
+   "n": 66,
+   "sec": "s7",
+   "lvl": "N4",
+   "q": "たいせつな傘を電車に忘れ＿＿。",
+   "opts": [
+    "ておきました",
+    "てありました",
+    "てしまいました",
+    "てみました"
+   ],
+   "ans": 2,
+   "exp": "「〜てしまう」表示遗憾、懊悔的彻底完成：忘れてしまいました。"
+  },
+  {
+   "n": 67,
+   "sec": "s7",
+   "lvl": "N4",
+   "q": "明日は日曜日ですから、学校に行か＿＿いいです。",
+   "opts": [
+    "なくても",
+    "なくては",
+    "なければ",
+    "ないでも"
+   ],
+   "ans": 0,
+   "exp": "「〜なくてもいいです」＝不做也没关系。正确形式只有 なくても。"
+  },
+  {
+   "n": 68,
+   "sec": "s7",
+   "lvl": "N4",
+   "q": "熱があります。病院へ行っ＿＿ほうがいいですよ。",
+   "opts": [
+    "た",
+    "ない",
+    "て",
+    "の"
+   ],
+   "ans": 0,
+   "exp": "「〜たほうがいい」表示建议（最好…）：行ったほうがいい。"
+  },
+  {
+   "n": 69,
+   "sec": "s8",
+   "lvl": "N4",
+   "kumi": "毎朝、＿＿ ＿＿ ★＿＿ ＿＿。",
+   "q": "組み立て：次の文の並び順を考えて、★に入るものを選びなさい。",
+   "opts": [
+    "牛乳を",
+    "コンビニで",
+    "食べます",
+    "パンと"
+   ],
+   "ans": 0,
+   "exp": "完整句：毎朝、コンビニで　パンと　牛乳を　食べます。★处是「牛乳を」——「パンと」必须与「牛乳を」相连构成并列宾语（と 不能悬空）。"
+  },
+  {
+   "n": 70,
+   "sec": "s8",
+   "lvl": "N4",
+   "kumi": "これは ＿＿ ＿＿ ★＿＿ ＿＿ です。",
+   "q": "組み立て：次の文の並び順を考えて、★に入るものを選びなさい。",
+   "opts": [
+    "母が",
+    "買った",
+    "ネクタイ",
+    "昨日"
+   ],
+   "ans": 1,
+   "exp": "完整句：これは　昨日　母が　買った　ネクタイです。★处是「買った」——动词修饰节「買った」必须紧贴在被修饰名词「ネクタイ」前面（「母が買ったネクタイ」＝妈妈买的领带）。"
+  },
+  {
+   "n": 71,
+   "sec": "s8",
+   "lvl": "N4",
+   "kumi": "風邪を ＿＿ ＿＿ ★＿＿ ＿＿。",
+   "q": "組み立て：次の文の並び順を考えて、★に入るものを選びなさい。",
+   "opts": [
+    "熱が",
+    "今日は休みます",
+    "出たので",
+    "ひいて"
+   ],
+   "ans": 2,
+   "exp": "完整句：風邪を　ひいて　熱が　出たので　今日は休みます。★处是「出たので」——「熱が出たので（因为发烧）」是原因节，整句因果链为：感冒→发烧→所以休息。"
+  },
+  {
+   "n": 72,
+   "sec": "s8",
+   "lvl": "N4",
+   "kumi": "先生に ＿＿ ＿＿ ＿＿ ★＿＿。",
+   "q": "組み立て：次の文の並び順を考えて、★に入るものを選びなさい。",
+   "opts": [
+    "返します",
+    "先週",
+    "本を",
+    "借りた"
+   ],
+   "ans": 0,
+   "exp": "完整句：先生に　先週　借りた　本を　返します。★处是「返します」——「借りた」是修饰「本」的连体节（借来的书），句末动词只能是「返します」。"
+  },
+  {
+   "n": 73,
+   "sec": "s8",
+   "lvl": "N4",
+   "kumi": "＿＿ ＿＿ ★＿＿ ＿＿。",
+   "q": "組み立て：次の文の並び順を考えて、★に入るものを選びなさい。",
+   "opts": [
+    "電気を",
+    "窓を",
+    "開けた",
+    "つけて"
+   ],
+   "ans": 1,
+   "exp": "完整句：電気を　つけて　窓を　開けた。★处是「窓を」——「電気をつけて（关掉电灯）」「窓を開けた（开了窗户）」各自成对（自他动词搭配：V5・V24），不能拆开混搭。"
+  },
+  {
+   "n": 74,
+   "sec": "s8",
+   "lvl": "N4",
+   "kumi": "けさ ＿＿ ＿＿ ★＿＿ ＿＿。",
+   "q": "組み立て：次の文の並び順を考えて、★に入るものを選びなさい。",
+   "opts": [
+    "新しい",
+    "買いに",
+    "行きました",
+    "靴を"
+   ],
+   "ans": 1,
+   "exp": "完整句：けさ　新しい　靴を　買いに　行きました。★处是「買いに」——「动词ます形去ます＋に 行く」表示目的（去买）。"
+  },
+  {
+   "n": 75,
+   "sec": "s8",
+   "lvl": "N4",
+   "kumi": "彼は先生に ＿＿ ＿＿ ★＿＿ ＿＿。",
+   "q": "組み立て：次の文の並び順を考えて、★に入るものを選びなさい。",
+   "opts": [
+    "理由を",
+    "説明した",
+    "遅刻の",
+    "ちゃんと"
+   ],
+   "ans": 3,
+   "exp": "完整句：彼は先生に　遅刻の　理由を　ちゃんと　説明した。★处是「ちゃんと」——「遅刻の理由を」是固定词组（迟到的理由），副词「ちゃんと」放在动词「説明した」前面。"
+  },
+  {
+   "n": 76,
+   "sec": "s9",
+   "lvl": "N5",
+   "pid": 1,
+   "q": "短文の（1）に入る助詞として最もよいものを、一つ選びなさい。",
+   "opts": [
+    "で",
+    "に",
+    "を",
+    "が"
+   ],
+   "ans": 1,
+   "exp": "「夏祭りに行きました」：移动的目的地用 に（本题选项中没有 へ）。"
+  },
+  {
+   "n": 77,
+   "sec": "s9",
+   "lvl": "N4",
+   "pid": 2,
+   "q": "短文の（2）に入る言葉として最もよいものを、一つ選びなさい。",
+   "opts": [
+    "売って",
+    "会って",
+    "似合って",
+    "遊んで"
+   ],
+   "ans": 2,
+   "exp": "「浴衣がよく似合う」＝浴衣很相配（V46 似合う）。会う＝见面，音近但意思不同（にあう／あう）。"
+  },
+  {
+   "n": 78,
+   "sec": "s9",
+   "lvl": "N5",
+   "pid": 3,
+   "q": "短文の（3）に入る助詞として最もよいものを、一つ選びなさい。",
+   "opts": [
+    "から",
+    "まで",
+    "を",
+    "が"
+   ],
+   "ans": 0,
+   "exp": "「午後六時から始まりました」：动作的起点用 から。"
+  },
+  {
+   "n": 79,
+   "sec": "s9",
+   "lvl": "N5",
+   "pid": 4,
+   "q": "短文の（4）に入る言葉として最もよいものを、一つ選びなさい。",
+   "opts": [
+    "狭い",
+    "明るい",
+    "暗い",
+    "重い"
+   ],
+   "ans": 2,
+   "exp": "晚上九点放烟花的天空是「暗い空」。明るい（明亮）、狭い（狭窄）、重い（重）都与语境不符。"
+  },
+  {
+   "n": 80,
+   "sec": "s9",
+   "lvl": "N4",
+   "q": "短文の内容と合っているものはどれですか。",
+   "opts": [
+    "祭りは午前中に始まりました。",
+    "妹は夏祭りで写真をたくさん撮った。",
+    "妹は来年も夏祭りに来たいと言った。",
+    "二人は花火を見ないで帰りました。"
+   ],
+   "ans": 2,
+   "exp": "原文说「来年もまた来たい」→ 与 A 一致。B：文中没提拍照；C：祭りは午後六時から；D：两人看了花火才回家。"
+  }
+ ]
+};
+
+/* ============================== 工具与存储 ============================== */
+const N = EXAM.questions.length;
+const KEY_P = "n4n5exam.v1.progress";
+const KEY_H = "n4n5exam.v1.history";
+const $ = (sel) => document.querySelector(sel);
+const store = {
+  ok: true,
+  get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ this.warn(); return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ this.warn(); } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){ this.warn(); } },
+  warned:false,
+  warn(){ if(!this.warned){ this.warned = true; alert("注意：浏览器本地存储不可用，作答无法自动保存。请用「导出记录 JSON」手动备份。"); } }
+};
+function fmtMS(ms){
+  const s = Math.floor(ms/1000);
+  const m = Math.floor(s/60), ss = s%60;
+  const h = Math.floor(m/60);
+  return (h>0 ? h+":" : "") + String(m%60).padStart(2,"0") + ":" + String(ss).padStart(2,"0");
+}
+function stampStr(ms){
+  const d = new Date(ms);
+  const p = (x)=>String(x).padStart(2,"0");
+  return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ============================== 状态 ============================== */
+let answers = new Array(N).fill(null);
+let elapsed = 0;          // 累计用时 ms
+let examMode = false;
+let finished = false;     // 当前会话是否已交卷
+let lastSave = 0;
+let currentAttemptId = null;
+let tickTimer = null;
+
+/* ============================== 渲染：试卷 ============================== */
+function secById(id){ return EXAM.sections.find(s=>s.id===id); }
+function renderExam(){
+  const list = $("#examList");
+  let html = "";
+  let lastSec = null;
+  EXAM.questions.forEach((qq, qi)=>{
+    if(qq.sec !== lastSec){
+      const s = secById(qq.sec);
+      html += `<h2 class="sect" id="sec-${s.id}"><span class="num">${s.name}</span>${s.kind}</h2>`;
+      html += `<p class="secdesc"><span class="jp">${esc(s.desc)}</span></p>`;
+      if(s.id === "s9"){
+        html += `<section class="card"><h3 style="margin:0 0 8px;">短文</h3><div class="passage jp">${esc(EXAM.passage)}</div></section>`;
+      }
+      lastSec = qq.sec;
+    }
+    const s = secById(qq.sec);
+    html += `<section class="card qcard" id="qc-${qq.n}">`;
+    html += `<div class="qhead"><span class="qno">${qq.n}</span><span class="badge b${qq.lvl}">${qq.lvl}</span><span class="qsecname">${s.name}・${s.kind}</span></div>`;
+    if(qq.kumi){
+      html += `<div class="qtext">${esc(qq.q)}</div>`;
+      html += `<div class="tmpl jp">${esc(qq.kumi).split("★").join('<span class="starbig">★</span>')}</div>`;
+    } else {
+      html += `<div class="qtext jp">${qq.q}</div>`;
+    }
+    html += `<div class="opts">`;
+    qq.opts.forEach((op, oi)=>{
+      const body = `<span class="opt-sent jp">${esc(op)}</span>`;
+      html += `<button class="opt" data-q="${qi}" data-i="${oi}"><span class="opt-k">${oi+1}</span>${body}</button>`;
+    });
+    html += `</div></section>`;
+  });
+  list.innerHTML = html;
+  list.querySelectorAll(".opt").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      selectAnswer(parseInt(btn.dataset.q,10), parseInt(btn.dataset.i,10));
+    });
+  });
+  renderNav();
+}
+function renderNav(){
+  const g = $("#navGrid");
+  let html = "";
+  EXAM.questions.forEach((qq, qi)=>{
+    html += `<button class="navcell" data-q="${qi}" title="第 ${qq.n} 题">${qq.n}</button>`;
+  });
+  g.innerHTML = html;
+  g.querySelectorAll(".navcell").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const t = document.getElementById("qc-"+EXAM.questions[parseInt(b.dataset.q,10)].n);
+      if(t) t.scrollIntoView({behavior:"smooth", block:"center"});
+    });
+  });
+  updateNav();
+}
+function updateNav(){
+  document.querySelectorAll(".navcell").forEach((b)=>{
+    b.classList.toggle("done", answers[parseInt(b.dataset.q,10)] !== null);
+  });
+  const done = answers.filter(a=>a!==null).length;
+  $("#progPill").textContent = `已答 ${done} / ${N}`;
+}
+function selectAnswer(qi, oi){
+  if(finished) return;
+  answers[qi] = oi;
+  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(b=>{
+    b.classList.toggle("sel", parseInt(b.dataset.i,10) === oi);
+  });
+  updateNav();
+  saveProgress(true);
+}
+
+/* ============================== 保存 / 续答 ============================== */
+function saveProgress(force){
+  if(finished) return;
+  const now = Date.now();
+  if(!force && now - lastSave < 10000) return;
+  lastSave = now;
+  store.set(KEY_P, {answers, elapsed, examMode, savedAt: now});
+}
+function loadProgress(){
+  const p = store.get(KEY_P);
+  if(!p || !Array.isArray(p.answers) || p.answers.length !== N) return null;
+  return p;
+}
+function showResumeBanner(p){
+  const done = p.answers.filter(a=>a!==null).length;
+  const b = $("#resumeBanner");
+  b.classList.remove("hidden");
+  b.innerHTML = `检测到上次未交卷的答卷：<b>已答 ${done} / ${N}</b>，已用时 ${fmtMS(p.elapsed||0)}（保存于 ${new Date(p.savedAt).toLocaleString()}）。<br>
+    <button class="btn small" id="rbOk" style="margin-top:6px;">继续作答</button>
+    <button class="btn ghost small" id="rbReset" style="margin-top:6px;">重新开始</button>`;
+  $("#rbOk").addEventListener("click", ()=>{ b.classList.add("hidden"); });
+  $("#rbReset").addEventListener("click", ()=>{
+    if(!confirm("确定放弃上次作答、重新开始吗？")) return;
+    resetExam(false);
+    b.classList.add("hidden");
+  });
+}
+
+/* ============================== 判分 ============================== */
+function grade(){
+  const perSec = {};
+  EXAM.sections.forEach(s=>{ perSec[s.id] = {ok:0, total:0}; });
+  let ok = 0;
+  const wrong = [];
+  EXAM.questions.forEach((qq, qi)=>{
+    perSec[qq.sec].total++;
+    if(answers[qi] === qq.ans){ perSec[qq.sec].ok++; ok++; }
+    else wrong.push(qi);
+  });
+  return {ok, wrong, perSec};
+}
+function submit(){
+  const done = answers.filter(a=>a!==null).length;
+  const missing = N - done;
+  let msg = `确定交卷吗？\n已答 ${done} / ${N}`;
+  if(missing > 0) msg += `\n还有 ${missing} 题未作答（未答题计 0 分）。`;
+  if(!confirm(msg)) return;
+  finished = true;
+  const g = grade();
+  const attempt = {
+    id: Date.now(),
+    date: new Date().toLocaleString(),
+    score: g.ok,
+    total: N,
+    pct: Math.round(g.ok / N * 1000) / 10,
+    elapsed: elapsed,
+    examMode: examMode,
+    answers: answers.slice()
+  };
+  const h = store.get(KEY_H) || [];
+  h.unshift(attempt);
+  store.set(KEY_H, h.slice(0, 200));
+  store.del(KEY_P);
+  currentAttemptId = attempt.id;
+  showResult(attempt);
+}
+function verdictFor(pct){
+  if(pct >= 80) return {t:"よくできました！已达 N4 合格圈", c:"var(--ok)"};
+  if(pct >= 60) return {t:"合格（参考线 60%），继续巩固", c:"var(--n5)"};
+  if(pct >= 40) return {t:"有点吃力，建议回词库复习后再战", c:"var(--warn)"};
+  return {t:"基础还需加强，从 N5 部分重新来过", c:"var(--ng)"};
+}
+function showResult(attempt){
+  const g = {ok: attempt.score};
+  const wrong = [];
+  const perSec = {};
+  EXAM.sections.forEach(s=>{ perSec[s.id] = {ok:0, total:0}; });
+  EXAM.questions.forEach((qq, qi)=>{
+    perSec[qq.sec].total++;
+    const a = attempt.answers[qi];
+    if(a === qq.ans) perSec[qq.sec].ok++;
+    else wrong.push(qi);
+  });
+  const pct = Math.round(attempt.score / N * 1000) / 10;
+  const v = verdictFor(pct);
+  let html = `<section class="card score-hero">
+      <div class="big">${attempt.score}<small> / ${N}</small></div>
+      <div class="verdict" style="color:${v.c}">${v.t}（${pct}%）</div>
+      <div class="muted" style="margin-top:4px;">用时 ${fmtMS(attempt.elapsed||0)}${attempt.examMode ? "｜60 分钟考试模式" : "｜自由模式"}　·　${attempt.date}</div>
+    </section>`;
+  html += `<section class="card"><h2 style="margin-top:0;">分项得分</h2>
+      <table class="stats"><tr><th>大题</th><th>题型</th><th>得分</th><th>正确率</th></tr>`;
+  EXAM.sections.forEach(s=>{
+    const ps = perSec[s.id];
+    const r = ps.total ? Math.round(ps.ok/ps.total*100) : 0;
+    html += `<tr><td>${s.name}</td><td>${s.kind}</td><td>${ps.ok} / ${ps.total}</td>
+      <td><div class="bar"><i style="width:${r}%"></i></div>　${r}%</td></tr>`;
+  });
+  html += `</table><p class="muted">${esc(EXAM.passNote)}</p></section>`;
+  // 错题回顾
+  html += `<section class="card"><h2 style="margin-top:0;">错题回顾（${wrong.length} 题）</h2>`;
+  if(wrong.length === 0) html += `<p>全对！すごい！🎉</p>`;
+  wrong.forEach(qi=>{
+    const qq = EXAM.questions[qi];
+    const a = attempt.answers[qi];
+    const s = secById(qq.sec);
+    html += `<div class="rev">
+      <div class="qhead"><span class="qno">${qq.n}</span><span class="badge b${qq.lvl}">${qq.lvl}</span><span class="qsecname">${s.name}・${s.kind}</span></div>
+      ${qq.kumi ? `<div class="tmpl jp">${esc(qq.kumi).split("★").join('<span class="starbig">★</span>')}</div>` : `<div class="qtext jp">${qq.q}</div>`}
+      <div class="opts">`;
+    qq.opts.forEach((op, oi)=>{
+      const cls = oi === qq.ans ? "correct" : (oi === a ? "picked" : "");
+      const mark = oi === qq.ans ? "✓ 正解" : (oi === a ? "✗ 你的选择" : "");
+      html += `<div class="opt ${cls}"><span class="opt-k">${oi+1}</span><span class="opt-sent jp">${esc(op)}${mark ? `　<b class="${oi===qq.ans?'good':'bad'}">${mark}</b>` : ""}</span></div>`;
+    });
+    html += `</div><div class="qexp" style="display:block;">${qq.exp}${qq.word ? `<br>词库：${qq.word.kanji ? esc(qq.word.kanji) + "（" + esc(qq.word.kana) + "）" : esc(qq.word.kana)}＝${esc(qq.word.meaning)}` : ""}</div></div>`;
+  });
+  html += `</section>`;
+  // 错题词表
+  const wordMap = {};
+  wrong.forEach(qi=>{
+    const w = EXAM.questions[qi].word;
+    if(w) wordMap[w.kanji + w.kana] = w;
+  });
+  const words = Object.values(wordMap);
+  if(words.length){
+    html += `<section class="card"><h2 style="margin-top:0;">错题涉及的词库词（复习清单）</h2><table class="stats">
+      <tr><th>单词</th><th>读音</th><th>释义</th></tr>`;
+    words.forEach(w=>{ html += `<tr><td class="jp">${esc(w.kanji)}</td><td class="jp">${esc(w.kana)}</td><td>${esc(w.meaning)}</td></tr>`; });
+    html += `</table><p class="muted">建议把这些词加入日常复习（可在 CLI 复习工具中重点过一遍）。</p></section>`;
+  }
+  html += `<div style="text-align:center; margin:20px 0;">
+      <button class="btn" id="btnRetry">もう一度（重做）</button>
+      <button class="btn ghost" id="btnExport1">导出记录 JSON</button>
+      <button class="btn ghost" id="btnHist2">查看全部成绩</button>
+    </div>`;
+  const vr = $("#viewResult");
+  vr.innerHTML = html;
+  vr.classList.remove("hidden");
+  $("#viewExam").classList.add("hidden");
+  $("#viewHistory").classList.add("hidden");
+  $("#stickyBar").classList.add("hidden");
+  window.scrollTo({top:0});
+  $("#btnRetry").addEventListener("click", ()=>{
+    if(!confirm("重做将开始一轮新的作答（历史成绩保留）。确定吗？")) return;
+    resetExam(true);
+  });
+  $("#btnExport1").addEventListener("click", exportHistory);
+  $("#btnHist2").addEventListener("click", showHistory);
+}
+
+/* ============================== 历史记录 ============================== */
+function getHistory(){ const h = store.get(KEY_H); return Array.isArray(h) ? h : []; }
+function showHistory(){
+  const h = getHistory();
+  let html = `<section class="card"><h2 style="margin-top:0;">成绩记录（${h.length} 次）</h2>
+    <p class="muted">记录保存在浏览器 localStorage；点「导出记录 JSON」可备份到本文件夹，换设备或清浏览器数据前请先导出。</p>`;
+  if(h.length === 0) html += `<p>还没有成绩记录，先完成一次考试吧。</p>`;
+  h.forEach(a=>{
+    const v = verdictFor(a.pct);
+    html += `<div class="histitem">
+      <span class="date">${esc(a.date)}</span>
+      <span class="pill">${a.score} / ${a.total}（${a.pct}%）</span>
+      <span style="font-size:13px; color:${v.c};">${v.t}</span>
+      <span class="muted">用时 ${fmtMS(a.elapsed||0)}</span>
+      <span style="flex:1"></span>
+      <button class="btn ghost small" data-view="${a.id}">查看</button>
+      <button class="btn danger small" data-del="${a.id}">删除</button>
+    </div>`;
+  });
+  html += `<div style="margin-top:14px;">
+      <button class="btn ghost" id="btnExport2">导出记录 JSON</button>
+      <button class="btn ghost" id="btnImport">导入记录 JSON</button>
+      ${finished ? "" : '<button class="btn" id="btnBackExam">返回考试</button>'}
+    </div></section>
+    <section class="card hidden" id="histDetail"></section>`;
+  const vh = $("#viewHistory");
+  vh.innerHTML = html;
+  vh.classList.remove("hidden");
+  $("#viewExam").classList.add("hidden");
+  $("#viewResult").classList.add("hidden");
+  $("#stickyBar").classList.add("hidden");
+  window.scrollTo({top:0});
+  vh.querySelectorAll("[data-view]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const att = getHistory().find(x=>String(x.id) === b.dataset.view);
+      if(!att) return;
+      currentAttemptId = att.id;
+      // 把该次作答临时放入结果视图，但不改动历史
+      showResult(att);
+    });
+  });
+  vh.querySelectorAll("[data-del]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      if(!confirm("确定删除这条成绩记录吗？")) return;
+      const rest = getHistory().filter(x=>String(x.id) !== b.dataset.del);
+      store.set(KEY_H, rest);
+      showHistory();
+    });
+  });
+  $("#btnExport2").addEventListener("click", exportHistory);
+  $("#btnImport").addEventListener("click", ()=> $("#importFile").click());
+  const backBtn = $("#btnBackExam");
+  if(backBtn) backBtn.addEventListener("click", ()=>{
+    $("#viewHistory").classList.add("hidden");
+    $("#viewExam").classList.remove("hidden");
+    $("#stickyBar").classList.remove("hidden");
+    window.scrollTo({top:0});
+  });
+}
+
+/* ============================== 导出 / 导入 ============================== */
+function exportHistory(){
+  const h = getHistory();
+  if(h.length === 0){ alert("暂无成绩记录可导出。"); return; }
+  const data = {app:"N4N5模拟考试", version: EXAM.version, exportedAt: new Date().toISOString(), history: h};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "N4N5成绩记录-" + stampStr(Date.now()) + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+$("#importFile").addEventListener("change", (ev)=>{
+  const f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const data = JSON.parse(reader.result);
+      const incoming = Array.isArray(data) ? data : (Array.isArray(data.history) ? data.history : null);
+      if(!incoming) throw new Error("bad format");
+      const cur = getHistory();
+      const ids = new Set(cur.map(x=>String(x.id)));
+      let added = 0;
+      incoming.forEach(a=>{
+        if(a && a.id != null && a.score != null && Array.isArray(a.answers)){
+          if(!ids.has(String(a.id))){ cur.push(a); ids.add(String(a.id)); added++; }
+        }
+      });
+      cur.sort((x,y)=>y.id - x.id);
+      store.set(KEY_H, cur);
+      alert(`导入完成：新增 ${added} 条，重复跳过。`);
+      showHistory();
+    }catch(e){
+      alert("导入失败：文件格式不对（需要本页面导出的 JSON）。");
+    }
+  };
+  reader.readAsText(f);
+  ev.target.value = "";
+});
+
+/* ============================== 计时 / 重置 ============================== */
+function tick(){
+  if(finished) return;
+  if(document.hidden) return;
+  elapsed += 1000;
+  updateTimer();
+  saveProgress(false);
+}
+function updateTimer(){
+  const el = $("#timerPill");
+  if(examMode){
+    const remain = EXAM.examMinutes * 60 * 1000 - elapsed;
+    if(remain <= 0){
+      el.textContent = "時間です（超时）";
+      el.classList.add("timeup"); el.classList.remove("low");
+      return;
+    }
+    el.textContent = "剩余 " + fmtMS(remain);
+    el.classList.toggle("low", remain < 5 * 60 * 1000);
+    el.classList.remove("timeup");
+  } else {
+    el.textContent = "用时 " + fmtMS(elapsed);
+    el.classList.remove("low","timeup");
+  }
+}
+function resetExam(retry){
+  finished = false;
+  answers = new Array(N).fill(null);
+  elapsed = 0;
+  currentAttemptId = null;
+  store.del(KEY_P);
+  // 清除所有选中状态
+  document.querySelectorAll(".opt.sel").forEach(b=>b.classList.remove("sel"));
+  updateNav();
+  updateTimer();
+  $("#viewResult").classList.add("hidden");
+  $("#viewHistory").classList.add("hidden");
+  $("#viewExam").classList.remove("hidden");
+  $("#stickyBar").classList.remove("hidden");
+  $("#examModeChk").checked = false;
+  examMode = false;
+  window.scrollTo({top:0});
+}
+
+/* ============================== 事件绑定 ============================== */
+$("#btnSubmit").addEventListener("click", submit);
+$("#btnSubmit2").addEventListener("click", submit);
+$("#btnHistory").addEventListener("click", showHistory);
+$("#btnReset").addEventListener("click", ()=>{
+  if(!confirm("确定清空当前作答、重新开始吗？（已保存的成绩不受影响）")) return;
+  resetExam(false);
+});
+$("#examModeChk").addEventListener("change", (ev)=>{
+  examMode = ev.target.checked;
+  updateTimer();
+  saveProgress(true);
+});
+window.addEventListener("beforeunload", ()=> saveProgress(true));
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "hidden") saveProgress(true); });
+
+/* ============================== 启动 ============================== */
+renderExam();
+const saved = loadProgress();
+if(saved){
+  answers = saved.answers.slice();
+  elapsed = saved.elapsed || 0;
+  examMode = !!saved.examMode;
+  $("#examModeChk").checked = examMode;
+  // 恢复选中状态
+  answers.forEach((a, qi)=>{
+    if(a === null) return;
+    document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(b=>{
+      b.classList.toggle("sel", parseInt(b.dataset.i,10) === a);
+    });
+  });
+  showResumeBanner(saved);
+}
+updateNav();
+updateTimer();
+tickTimer = setInterval(tick, 1000);
+
+/* 调试句柄：供自动化冒烟测试使用（不影响正常使用） */
+window.__exam = {
+  selectAnswer, submit, grade, resetExam, showResult, showHistory, exportHistory,
+  get answers(){ return answers; },
+  get finished(){ return finished; },
+  get elapsed(){ return elapsed; }
+};
+</script>
+</body>
+</html>
