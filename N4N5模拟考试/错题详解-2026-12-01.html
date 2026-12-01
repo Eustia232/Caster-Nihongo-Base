@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>错题详解｜第 1 次模拟（61/80）2026-12-01</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#2b2f36; --muted:#6b7280;
+    --line:#e5e7eb; --accent:#7c3aed; --accent-soft:#f5f3ff;
+    --ok:#16a34a; --ok-bg:#dcfce7; --ng:#dc2626; --ng-bg:#fee2e2;
+    --warn:#b45309; --warn-bg:#fef3c7;
+    --n5:#1565c0; --n5-bg:#e3f2fd; --n4:#2e7d32; --n4-bg:#e8f5e9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP","Noto Sans SC","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:20px 14px 90px;}
+  header.top{
+    background:linear-gradient(135deg,#4c1d95,#7c3aed 60%,#8b5cf6);
+    color:#fff; border-radius:16px; padding:24px 26px 20px; margin-bottom:16px;
+  }
+  header.top h1{margin:0 0 8px; font-size:24px;}
+  header.top p{margin:3px 0; opacity:.92; font-size:14px;}
+  .jp{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;}
+  section.card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin:16px 0; box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  h2.sect{font-size:19px; margin:30px 0 4px; padding-bottom:8px; border-bottom:2px solid var(--line);}
+  h2.sect .num{display:inline-block; background:var(--accent); color:#fff; border-radius:8px;
+    font-size:13.5px; padding:1px 10px; margin-right:10px; vertical-align:2px;}
+  h3{font-size:16px; margin:16px 0 8px;}
+  p{margin:8px 0; font-size:15px;}
+  details.qcard{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    margin:14px 0; box-shadow:0 1px 3px rgba(0,0,0,.04); overflow:hidden;
+  }
+  details.qcard summary{
+    cursor:pointer; list-style:none; padding:14px 18px; font-size:15.5px; font-weight:700;
+    background:#fafafa; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  }
+  details.qcard summary::-webkit-details-marker{display:none;}
+  details.qcard summary::before{content:"▸"; color:var(--accent); font-size:13px;}
+  details.qcard[open] summary::before{content:"▾";}
+  details.qcard .body{padding:6px 18px 18px;}
+  .qno{display:inline-block; background:var(--accent-soft); color:var(--accent);
+    border-radius:8px; padding:0 10px; font-weight:700; font-size:13.5px;}
+  .badge{display:inline-block; border-radius:6px; padding:0 8px; font-size:12px; font-weight:700;}
+  .bN5{color:var(--n5); background:var(--n5-bg);}
+  .bN4{color:var(--n4); background:var(--n4-bg);}
+  .tag{display:inline-block; border-radius:999px; padding:1px 10px; font-size:12px; font-weight:700;
+    background:#fef3c7; color:#92400e;}
+  .qtext{font-size:16px; margin:10px 0 4px;}
+  .qtext u{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;}
+  .cmp{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;}
+  .cmp .box{border-radius:10px; padding:10px 14px; font-size:14.5px;}
+  .cmp .bad{background:var(--ng-bg); border:1.5px solid var(--ng);}
+  .cmp .good{background:var(--ok-bg); border:1.5px solid var(--ok);}
+  .cmp .lbl{font-size:12px; font-weight:800; letter-spacing:.5px; display:block; margin-bottom:2px;}
+  .cmp .bad .lbl{color:var(--ng);} .cmp .good .lbl{color:var(--ok);}
+  .why{border-left:4px solid var(--ng); background:var(--ng-bg);
+    border-radius:0 10px 10px 0; padding:10px 14px; margin:12px 0; font-size:14.5px;}
+  .rule{border-left:4px solid var(--accent); background:var(--accent-soft);
+    border-radius:0 10px 10px 0; padding:10px 14px; margin:12px 0; font-size:14.5px;}
+  .rule b{color:var(--accent);}
+  .memo{background:#0f172a; color:#e2e8f0; border-radius:10px; padding:10px 16px;
+    font-size:14.5px; margin:12px 0;}
+  .memo b{color:#fbbf24;}
+  table{border-collapse:collapse; width:100%; margin:10px 0 14px; font-size:14px;}
+  th,td{border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top;}
+  th{background:#f3f4f6; font-weight:600; white-space:nowrap;}
+  td.jp{font-size:14.5px;}
+  .bar{height:8px; border-radius:4px; background:#e5e7eb; overflow:hidden; min-width:80px;}
+  .bar i{display:block; height:100%; background:var(--accent);}
+  .bar.low i{background:var(--ng);}
+  .statline{display:flex; align-items:center; gap:10px; font-size:14px; margin:6px 0;}
+  .statline .name{width:150px; flex:none;}
+  .statline .score{width:70px; flex:none; text-align:right; font-variant-numeric:tabular-nums;}
+  .pill{display:inline-flex; align-items:center; gap:6px; background:#eef2ff; color:#3730a3;
+    border-radius:999px; padding:3px 12px; font-size:13px; font-weight:600;}
+  .diag{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:12px 0;}
+  .diag .dcard{border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:#fafafa;}
+  .diag .dcard h4{margin:0 0 6px; font-size:15px;}
+  .toc{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:6px; font-size:13.5px;}
+  .toc a{color:var(--accent); text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  .muted{color:var(--muted); font-size:13px;}
+  .src{color:var(--muted); font-size:12.5px;}
+  footer.foot{margin-top:30px; text-align:center; color:var(--muted); font-size:12.5px;}
+  @media (max-width:560px){
+    header.top{padding:18px 16px;}
+    .cmp{grid-template-columns:1fr;}
+    .statline .name{width:110px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>错题详解｜第 1 次模拟考试</h1>
+    <p>得分 <b style="font-size:18px;">61 / 80（76.3%）</b> ・ 用时 28:56 ・ 2026/12/1 13:44 ・ 全部 19 道错题逐题精讲，无新题目</p>
+    <p>每题包含：错因点破 → 考点规则 → 例句精讲 → 对比辨析 → 记忆卡。例句默认 N5～N4 水平，可直接当朗读材料。</p>
+  </header>
+
+  <!-- ================= 分项成绩 ================= -->
+  <section class="card">
+    <h2 style="margin-top:0;">分项成绩与弱项定位</h2>
+    <div class="statline"><span class="name">問題1 漢字読み</span><div class="bar"><i style="width:80%"></i></div><span class="score">8/10</span></div>
+    <div class="statline"><span class="name">問題2 表記</span><div class="bar"><i style="width:100%"></i></div><span class="score">8/8</span></div>
+    <div class="statline"><span class="name">問題3 文脈規定</span><div class="bar"><i style="width:80%"></i></div><span class="score">8/10</span></div>
+    <div class="statline"><span class="name">問題4 言い換え類義</span><div class="bar"><i style="width:100%"></i></div><span class="score">8/8</span></div>
+    <div class="statline"><span class="name">問題5 用法</span><div class="bar"><i style="width:88%"></i></div><span class="score">7/8</span></div>
+    <div class="statline"><span class="name">問題6 助詞</span><div class="bar low"><i style="width:58%"></i></div><span class="score" style="color:var(--ng)">7/12</span></div>
+    <div class="statline"><span class="name">問題7 文法形式</span><div class="bar low"><i style="width:50%"></i></div><span class="score" style="color:var(--ng)">6/12</span></div>
+    <div class="statline"><span class="name">問題8 組み立て</span><div class="bar"><i style="width:71%"></i></div><span class="score">5/7</span></div>
+    <div class="statline"><span class="name">問題9 短文完形</span><div class="bar"><i style="width:80%"></i></div><span class="score">4/5</span></div>
+
+    <div class="diag">
+      <div class="dcard">
+        <h4>🥇 最大失分点：文法形式（6/12）</h4>
+        <p style="font-size:13.5px;">6 道错题全部是 N4 核心句型：<b>ておく・てしまう・なくてもいい・たほうがいい・なくてはなりません・ができる</b>。共性是「认得单词、接不对形」。→ 优先看 q60 / q61 / q65 / q66 / q67 / q68。</p>
+      </div>
+      <div class="dcard">
+        <h4>🥈 第二失分点：助詞（7/12）</h4>
+        <p style="font-size:13.5px;">错在 <b>までに／に・で／を（移动路径）／から（来源）／風邪を引く</b>。共性是「助词的功能分工」没建立。→ 看 q49 / q50 / q51 / q52 / q55。</p>
+      </div>
+      <div class="dcard">
+        <h4>🥉 散点：读音・辨析・排序（8 题错 8 题）</h4>
+        <p style="font-size:13.5px;">促音与日期特读（q2 / q9）、同音异义汉字 撮る・取る（q20）、自他动词（q21）、非意志动词 聞こえる（q40）、★排序（q69 / q72）、语境词义 暗い（q79）。都是「点状知识」，各记一张记忆卡即可。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 目录 ================= -->
+  <section class="card">
+    <h2 style="margin-top:0;">错题目录（19 题）</h2>
+    <div class="toc">
+      <a href="#q2">q2 喫茶店：促音 きっ・「店」读てん</a>
+      <a href="#q9">q9 八日＝ようか（日期特读）</a>
+      <a href="#q20">q20 写真を撮る：撮る≠取る</a>
+      <a href="#q21">q21 窓を開ける：他动词＋语义反向</a>
+      <a href="#q40">q40 聞こえる＝自然听得见（非意志）</a>
+      <a href="#q49">q49 九時までに帰って：まで vs までに</a>
+      <a href="#q50">q50 駅前に出来た：に・で 分工</a>
+      <a href="#q51">q51 橋を渡る：を 表移动路径</a>
+      <a href="#q52">q52 教室から聞こえる：から 表来源</a>
+      <a href="#q55">q55 風邪を引く：固定搭配</a>
+      <a href="#q60">q60 なくてはなりません（必须）</a>
+      <a href="#q61">q61 ピアノができます：能力用が</a>
+      <a href="#q65">q65 ておく：提前准备</a>
+      <a href="#q66">q66 てしまう：遗憾・彻底完成</a>
+      <a href="#q67">q67 なくてもいい：不必做</a>
+      <a href="#q68">q68 たほうがいい：建议</a>
+      <a href="#q69">q69 ★排序：と 必须连着下一个名词</a>
+      <a href="#q72">q72 ★排序：动词收尾・修饰节在前</a>
+      <a href="#q79">q79 暗い空：靠文脉选词</a>
+    </div>
+  </section>
+
+  <!-- ================= 問題1 漢字読み ================= -->
+  <h2 class="sect" id="sec-s1"><span class="num">問題1</span>漢字読み（错 2 题）</h2>
+
+  <details class="qcard" id="q2" open>
+    <summary><span class="qno">q2</span><span class="badge bN5">N5</span><span class="tag">促音＋清浊音</span>喫茶店＝きっさてん</summary>
+    <div class="body">
+      <div class="qtext jp">友達と<u>喫茶店</u>でお茶を飲みました。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">きっさでん</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">きっさてん</span></div>
+      </div>
+      <div class="why">两处都差一点：①「喫」要带<b>促音</b>（きっ）；②「店」是清音 <b>てん</b>，不是浊音 でん。你把两个「小错误」合在一起了——促音漏读＋清浊混淆，是 N5 读音题最常见丢分点。</div>
+      <div class="rule"><b>规则</b>：「店」单独读 てん（店員 てんいん、店長 てんちょう）；只有「〜店（みせ）」表示店铺本身时才读 みせ。促音 っ 相当于「停半拍」，漏掉会让日本人听成别的词。</div>
+      <h3>例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">喫茶店でコーヒーを飲みます。</td><td>在咖啡馆喝咖啡。</td><td>词库例句，最标准</td></tr>
+        <tr><td class="jp">友達と喫茶店でお茶を飲みました。</td><td>和朋友在咖啡馆喝了茶。</td><td>本题主句</td></tr>
+        <tr><td class="jp">駅の前に新しい喫茶店が出来ました。</td><td>车站前新开了一家咖啡馆。</td><td>呼应 q50 的「〜に出来る」</td></tr>
+        <tr><td class="jp">この喫茶店はコーヒーがおいしいです。</td><td>这家咖啡馆的咖啡很好喝。</td><td>もう一つ：が 好恶对象</td></tr>
+        <tr><td class="jp">喫茶店でケーキを食べました。</td><td>在咖啡馆吃了蛋糕。</td><td>お菓子・ケーキ 场景</td></tr>
+      </table>
+      <h3>促音・清浊对比小卡</h3>
+      <table>
+        <tr><th>促音词（っ 要停半拍）</th><th>清浊易混</th></tr>
+        <tr><td class="jp">切手（き<u>っ</u>て）、切符（き<u>っ</u>ぷ）、雑誌（ざ<u>っ</u>し）、喫茶店（き<u>っ</u>さてん）、熱（ね<u>っ</u>つ）</td><td class="jp">店 てん ⇄ 電 でん（電車・電話・電気）；天 てん（天気）；資 し ⇄ 自 じ</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：喫茶店＝きっさてん。「きっ」停半拍，「てん」不清不浊。</div>
+    </div>
+  </details>
+
+  <details class="qcard" id="q9" open>
+    <summary><span class="qno">q9</span><span class="badge bN5">N5</span><span class="tag">日期特读</span>八日＝ようか（不是よっか）</summary>
+    <div class="body">
+      <div class="qtext jp">会議は今月<u>八日</u>から始まります。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">よっか（这是「四日」）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">ようか</span></div>
+      </div>
+      <div class="why">日期读法是一套<b>独立的特读体系</b>，不能从「八＝はち」推。你选的 よっか 是「四日」——「四」的训读 よ＋促音化，正好和「八日」形成最容易混的一对。</div>
+      <div class="rule"><b>规则</b>：日期必须整组背（下表）。规律提示：4 和 8 都带 よ——<b>四日=よっか（促音）、八日=ようか（长音）</b>，一促一长，靠这对区分。</div>
+      <h3>日期特读全表（1〜10、14、20、24）</h3>
+      <table>
+        <tr><th>汉字</th><th>读音</th><th>汉字</th><th>读音</th></tr>
+        <tr><td class="jp">一日</td><td class="jp">ついたち</td><td class="jp">六日</td><td class="jp">むいか</td></tr>
+        <tr><td class="jp">二日</td><td class="jp">ふつか</td><td class="jp">七日</td><td class="jp">なのか</td></tr>
+        <tr><td class="jp">三日</td><td class="jp">みっか</td><td class="jp"><b>八日</b></td><td class="jp"><b>ようか</b></td></tr>
+        <tr><td class="jp"><b>四日</b></td><td class="jp"><b>よっか</b></td><td class="jp">九日</td><td class="jp">ここのか</td></tr>
+        <tr><td class="jp">五日</td><td class="jp">いつか</td><td class="jp">十日</td><td class="jp">とおか</td></tr>
+        <tr><td class="jp">十四日</td><td class="jp">じゅうよっか</td><td class="jp">二十日</td><td class="jp">はつか</td></tr>
+        <tr><td class="jp">二十四日</td><td class="jp">にじゅうよっか</td><td class="jp">二十歳</td><td class="jp">はたち（20 岁）</td></tr>
+      </table>
+      <h3>例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">会議は今月八日から始まります。</td><td>会议从本月八号开始。</td><td>本题主句</td></tr>
+        <tr><td class="jp">誕生日は四月八日です。</td><td>生日是四月八号。</td><td>月份＋日期连用</td></tr>
+        <tr><td class="jp">支払いは毎月二十日までです。</td><td>付款每月到二十号为止。</td><td>呼应试卷 q10</td></tr>
+        <tr><td class="jp">母の誕生日は十月一日です。</td><td>妈妈的生日是十月一号。</td><td>一日＝ついたち</td></tr>
+        <tr><td class="jp">四日間旅行しました。</td><td>旅行了四天。</td><td>「四日間」读 よっかかん——天数借用日期读法</td></tr>
+        <tr><td class="jp">八日間かかりました。</td><td>花了八天。</td><td>同上：ようかかん</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：よっか＝四日、ようか＝八日。「促音归四，长音归八」。</div>
+    </div>
+  </details>
+
+  <!-- ================= 問題3 文脈規定 ================= -->
+  <h2 class="sect" id="sec-s3"><span class="num">問題3</span>文脈規定（错 2 题）</h2>
+
+  <details class="qcard" id="q20" open>
+    <summary><span class="qno">q20</span><span class="badge bN4">N4</span><span class="tag">同音异义汉字</span>写真を撮る（V8）</summary>
+    <div class="body">
+      <div class="qtext jp">旅行で写真をたくさん＿＿。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">取りました</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">撮りました</span></div>
+      </div>
+      <div class="why">とる 的两个汉字分工完全不同（近义辨析手册 <b>V8</b>）：<b>撮る＝拍照、录像</b>；取る＝拿、取得、记录。「写真を取る」是初学者最典型的错字——手边没有相机时「拿照片」才用取る（写真を取ってきて＝把照片拿过来）。</div>
+      <div class="rule"><b>规则</b>：看到「照片・视频」→ 撮る；看到「拿・取得・记录」→ 取る。读音都是 とる，考试考的是<b>汉字选择</b>。</div>
+      <h3>例句精讲（撮る）</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">旅行で写真をたくさん撮りました。</td><td>旅行时拍了很多照片。</td><td>本题正确句</td></tr>
+        <tr><td class="jp">桜の写真をたくさん撮った。</td><td>拍了很多樱花的照片。</td><td>手册 V8 原句</td></tr>
+        <tr><td class="jp">家族の写真を撮ってもいいですか。</td><td>可以拍家人的照片吗？</td><td>〜てもいい 呼应试卷 q59</td></tr>
+        <tr><td class="jp">結婚式をビデオに撮りました。</td><td>把婚礼录成了视频。</td><td>〜に撮る＝录成…</td></tr>
+      </table>
+      <h3>例句精讲（取る）</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">会議の間、メモを取っていた。</td><td>开会时一直在记笔记。</td><td>メモを取る＝记笔记</td></tr>
+        <tr><td class="jp">先に席を取っておきます。</td><td>我先去占座。</td><td>席を取る＝占座＋ておく（呼应 q65）</td></tr>
+        <tr><td class="jp">おじいさんは年を取りました。</td><td>爷爷上了年纪。</td><td>年を取る＝上年纪</td></tr>
+        <tr><td class="jp">明日は休みを取ります。</td><td>明天请假。</td><td>休みを取る＝请假</td></tr>
+      </table>
+      <h3>とる 同音字家族</h3>
+      <table>
+        <tr><th>汉字</th><th>意思</th><th>例</th></tr>
+        <tr><td class="jp">取る</td><td>拿、取得、记录</td><td class="jp">ペンを取る（拿起笔）</td></tr>
+        <tr><td class="jp">撮る</td><td>拍摄</td><td class="jp">写真を撮る</td></tr>
+        <tr><td class="jp">執る</td><td>执笔（书面）</td><td class="jp">筆を執る（N4 以上再记）</td></tr>
+        <tr><td class="jp">捕る</td><td>捕捉</td><td class="jp">魚を捕る（N4 以上再记）</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：手＋拿东西＝取る；相机拍＝撮る（「撮」字里藏着一个「日」，取景要靠眼睛看日子？——不如记：写真の前は必ず撮る）。</div>
+    </div>
+  </details>
+
+  <details class="qcard" id="q21" open>
+    <summary><span class="qno">q21</span><span class="badge bN5">N5</span><span class="tag">自他动词＋语义方向</span>窓を開ける（V5）</summary>
+    <div class="body">
+      <div class="qtext jp">暑いので、窓を＿＿ください。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">閉めて（语义反了：热应该开窗）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">開けて</span></div>
+      </div>
+      <div class="why">这题考两层：<b>①语义方向</b>——「暑い（热）」当然要<b>开</b>窗，选 閉めて 是把因果关系读反了；<b>②自他对应</b>——窓を 后面必须接<b>他动词</b>（開ける・閉める），自动词 開く・閉まる 不能带を。</div>
+      <div class="rule"><b>规则</b>（V5 自他成对）：<b>開く（あく）⇄ 開ける</b>；<b>閉まる ⇄ 閉める</b>。带「を＋名词」做动作 → 他动词；「名词が 自己变化」→ 自动词。</div>
+      <h3>自他对照表</h3>
+      <table>
+        <tr><th>他动词（人做：〜を）</th><th>自动词（自然发生：〜が）</th></tr>
+        <tr><td class="jp">窓を開ける（把窗打开）</td><td class="jp">窓が開く（窗开着/开了）</td></tr>
+        <tr><td class="jp">窓を閉める（把窗关上）</td><td class="jp">窓が閉まる（窗关上了）</td></tr>
+        <tr><td class="jp">電気をつける（开灯）</td><td class="jp">電気がつく（灯亮）</td></tr>
+        <tr><td class="jp">電気を消す（关灯）</td><td class="jp">電気が消える（灯灭）</td></tr>
+        <tr><td class="jp">ドアを開けてください。</td><td class="jp">ドアが開いています。</td></tr>
+      </table>
+      <h3>例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">暑いので、窓を開けてください。</td><td>因为热，请把窗打开。</td><td>本题正确句：因果＋他动词</td></tr>
+        <tr><td class="jp">寒いので、窓を閉めました。</td><td>因为冷，把窗关上了。</td><td>冷→关窗，方向才成立</td></tr>
+        <tr><td class="jp">暑いので、窓が開いています。</td><td>因为热，（有人开着）窗开着。</td><td>自动词＋が＋状态</td></tr>
+        <tr><td class="jp">冷蔵庫を開けて、ジュースを取り出した。</td><td>打开冰箱，拿出了果汁。</td><td>取り出す＝拿出（取る 家族）</td></tr>
+        <tr><td class="jp">この店は朝九時に開く。</td><td>这家店早上九点开门（营业）。</td><td>店が開く＝自动</td></tr>
+        <tr><td class="jp">デパートは八時に閉まる。</td><td>百货商店八点关门。</td><td>店が閉まる＝打烊</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：先看因果（暑い→开窗），再验助词（を→他动词 開ける）。两步都对才选。</div>
+    </div>
+  </details>
+
+  <!-- ================= 問題5 用法 ================= -->
+  <h2 class="sect" id="sec-s5"><span class="num">問題5</span>用法（错 1 题）</h2>
+
+  <details class="qcard" id="q40" open>
+    <summary><span class="qno">q40</span><span class="badge bN4">N4</span><span class="tag">非意志动词</span>聞こえる＝自然听得见（V9）</summary>
+    <div class="body">
+      <div class="qtext jp">「<b>聞こえる</b>」の使い方として最もよいものを、一つ選びなさい。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">テレビの音を聞こえてください。（を＋て形请求，全错位）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">外で子どもの声が聞こえる。</span></div>
+      </div>
+      <div class="why">聞こえる 是<b>自动词、非意志（自发）动词</b>：声音「自己跑进耳朵」，人不能控制、也不能命令它发生。所以「〜を聞こえてください」这种<b>请求句</b>根本不成立（手册 V9）。主动去听、去问，用他动词 <b>聞く</b>。</div>
+      <div class="rule"><b>规则</b>：<b>聞こえる＝〜が聞こえる</b>（声音来源＋が，自然听见）；<b>聞く＝〜を聞く</b>（主动听）／<b>〜に聞く</b>（向人问）。和 見える／見る 完全同构，一起记。</div>
+      <h3>聞こえる vs 聞く 对照例句</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">外で子どもの声が聞こえる。</td><td>外面传来孩子的声音。</td><td>✓ 本题正解：来源＋が</td></tr>
+        <tr><td class="jp">隣の部屋から音楽が聞こえます。</td><td>隔壁房间传来音乐声。</td><td>来源用 から（呼应 q52）</td></tr>
+        <tr><td class="jp">電車の音が聞こえません。</td><td>听不到电车的声音。</td><td>否定也用が</td></tr>
+        <tr><td class="jp">大きい声で話してください。聞こえませんから。</td><td>请大声说，我听不见。</td><td>听不听得见不受意志控制</td></tr>
+        <tr><td class="jp">毎朝ラジオを聞きます。</td><td>每天早上听收音机。</td><td>聞く：主动听＋を</td></tr>
+        <tr><td class="jp">駅で道を聞きました。</td><td>在车站问了路。</td><td>聞く：向人问＋に聞く</td></tr>
+        <tr><td class="jp">先生に質問しました。</td><td>向老师提了问。</td><td>正式「问」用質問する</td></tr>
+      </table>
+      <h3>同构的非意志动词组（一起记）</h3>
+      <table>
+        <tr><th>自动（自然发生）</th><th>他动（意志动作）</th></tr>
+        <tr><td class="jp">声が<b>聞こえる</b>（听得见）</td><td class="jp">音楽を<b>聞く</b>（听）</td></tr>
+        <tr><td class="jp">富士山が<b>見える</b>（看得见）</td><td class="jp">映画を<b>見る</b>（看）</td></tr>
+        <tr><td class="jp">日本語が<b>できる</b>（会日语）</td><td class="jp">日本語を<b>勉強する</b>（学）</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：聞こえる／見える／できる 都是「不用努力就发生的事」→ 助词用 が；一旦你能「决定做不做」，就换成他动词＋を。</div>
+    </div>
+  </details>
+
+  <!-- ================= 問題6 助詞 ================= -->
+  <h2 class="sect" id="sec-s6"><span class="num">問題6</span>助詞（错 5 题・最大弱项之一）</h2>
+
+  <details class="qcard" id="q49" open>
+    <summary><span class="qno">q49</span><span class="badge bN4">N4</span><span class="tag">まで vs までに</span>九時までに帰ってください</summary>
+    <div class="body">
+      <div class="qtext jp">九時＿＿帰ってください。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">まで（=一直持续到九点再回来？）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">までに（在九点之前回来）</span></div>
+      </div>
+      <div class="why">「帰る」是<b>一次性动作</b>，不可能「从现在一直归到九点」。まで 要求后面的动作<b>持续</b>到该时点；一次性动作的<b>期限</b>要用 までに。这一对是 N4 助词高频考点。</div>
+      <div class="rule"><b>规则</b>：<b>まで</b>＝动作/状态持续到该时点（持续动词：いる、いる類、働く…）；<b>までに</b>＝在该时点<b>之前</b>完成（瞬间动词：帰る、出す、終わる…）。判定法：问自己「这个动作能『一直做着』吗？」能→まで；不能→までに。</div>
+      <h3>对照例句</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">九時まで待ってください。</td><td>请等到九点（一直等）。</td><td>待つ＝持续 → まで</td></tr>
+        <tr><td class="jp">九時までに帰ってください。</td><td>请在九点前回来。</td><td>帰る＝瞬间 → までに（本题）</td></tr>
+        <tr><td class="jp">九時から五時まで働きます。</td><td>从九点工作到五点。</td><td>働く＝持续</td></tr>
+        <tr><td class="jp">明日までに宿題を出してください。</td><td>请在明天之前交作业。</td><td>出す＝瞬间</td></tr>
+        <tr><td class="jp">夏休みは八月三十一日までです。</td><td>暑假到八月三十一号。</td><td>状态持续</td></tr>
+        <tr><td class="jp">金曜日までにレポートを出さなければなりません。</td><td>周五前必须交报告。</td><td>串联 q60 句型</td></tr>
+        <tr><td class="jp">九時まで帰りません。</td><td>九点之前（一直）不回去。</td><td>与 までに帰る 意思完全不同！</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：持续性 → まで；期限前完成 → までに。「帰る・出す・終わる・着く」这类瞬间动词，几乎永远配 までに。</div>
+    </div>
+  </details>
+
+  <details class="qcard" id="q50" open>
+    <summary><span class="qno">q50</span><span class="badge bN5">N5</span><span class="tag">に・で 分工</span>駅前に新しい店が出来ました</summary>
+    <div class="body">
+      <div class="qtext jp">駅前＿＿新しい店が出来ました。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">で（动作场所，这里没有动作）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">に（出现/存在的场所）</span></div>
+      </div>
+      <div class="why">「出来る」在这里是<b>「建成、开张」</b>——新事物<b>出现</b>在某个地点，属于「存在・出现」类，用 <b>に</b>。で 表示「在哪里<b>做某动作</b>」，而「出来ました」不是人做的动作。</div>
+      <div class="rule"><b>规则</b>：<b>に</b>＝存在（ある・いる）、出现・建成（出来る、建つ）、着点（行く先）；<b>で</b>＝动作进行的场所（買う、食べる、勉強する…）。公式：<b>「〜に〜がある／出来る」</b>、<b>「〜で〜をする」</b>。</div>
+      <h3>に・で 对照例句</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">駅前に新しい店が出来ました。</td><td>车站前新开了一家店。</td><td>本题：出现场所→に</td></tr>
+        <tr><td class="jp">新しい橋が出来ました。</td><td>新桥建成了。</td><td>出来る＝出现类</td></tr>
+        <tr><td class="jp">教室に学生がいます。</td><td>教室里有学生。</td><td>存在→に</td></tr>
+        <tr><td class="jp">教室で日本語を勉強します。</td><td>在教室学日语。</td><td>动作→で</td></tr>
+        <tr><td class="jp">駅前で友達に会いました。</td><td>在车站前见到了朋友。</td><td>会う 是动作→で（着点时才用に）</td></tr>
+        <tr><td class="jp">スーパーで野菜を買いました。</td><td>在超市买了蔬菜。</td><td>动作→で</td></tr>
+        <tr><td class="jp">公園に子供が大勢います。</td><td>公园里有很多孩子。</td><td>存在→に（呼应短文完形）</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：句子里有「あります・います・出来ました」→ 场所用 に；有「人做的动作动词」→ 场所用 で。</div>
+    </div>
+  </details>
+
+  <details class="qcard" id="q51" open>
+    <summary><span class="qno">q51</span><span class="badge bN4">N4</span><span class="tag">を 的特殊用法</span>橋を渡る：移动路径</summary>
+    <div class="body">
+      <div class="qtext jp">橋＿＿渡って、駅へ行きます。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">で（把桥当成了动作场所）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">を（穿过的空间）</span></div>
+      </div>
+      <div class="why">を 除了「宾语」，还有一个 N4 必考用法：<b>移动动词＋を＝经过的空间</b>（渡る・歩く・飛ぶ・散歩する・走る・流れる）。「橋を渡る」不是把桥怎么样了，而是「<b>穿过桥</b>」这个路径。</div>
+      <div class="rule"><b>规则</b>：<b>移动动词＋を＋空间名词</b>＝经过/穿过。同句型：空を飛ぶ、道を歩く、公園を散歩する、川を泳ぐ、廊下を走る。</div>
+      <h3>例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">橋を渡って、駅へ行きます。</td><td>过了桥去车站。</td><td>本题：渡る＋を</td></tr>
+        <tr><td class="jp">毎朝、公園を散歩します。</td><td>每天早上在公园散步（沿公园走）。</td><td>散歩する＋を</td></tr>
+        <tr><td class="jp">鳥が空を飛んでいます。</td><td>鸟在空中飞。</td><td>飛ぶ＋を</td></tr>
+        <tr><td class="jp">道を歩いて学校へ行きます。</td><td>走路沿大路去学校。</td><td>歩く＋を</td></tr>
+        <tr><td class="jp">廊下を走らないでください。</td><td>请不要在走廊里跑（跑过走廊）。</td><td>走る＋を＋禁止</td></tr>
+        <tr><td class="jp">プールで泳ぎます。</td><td>在游泳池游泳。</td><td>对比：で＝封闭场所内的动作</td></tr>
+        <tr><td class="jp">川を泳いで渡ります。</td><td>游着横渡河。</td><td>を＝穿过路径（有起点到终点）</td></tr>
+      </table>
+      <h3>を 的一览（N5〜N4）</h3>
+      <table>
+        <tr><th>用法</th><th>例句</th></tr>
+        <tr><td>宾语（他动词的对象）</td><td class="jp">パンを食べます。</td></tr>
+        <tr><td>移动路径（本考点）</td><td class="jp">橋を渡ります。</td></tr>
+        <tr><td>离开的起点</td><td class="jp">大学を出ました。（毕业／下车：電車を降りる）</td></tr>
+        <tr><td>固定搭配</td><td class="jp">風邪を引く（→q55）、メモを取る（→q20）</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：动词是「走・飞・游・渡・散步・跑」这类<b>移动动词</b>时，后面的空间名词用 を 不用で。</div>
+    </div>
+  </details>
+
+  <details class="qcard" id="q52" open>
+    <summary><span class="qno">q52</span><span class="badge bN5">N5</span><span class="tag">から 表来源</span>教室から音楽が聞こえます</summary>
+    <div class="body">
+      <div class="qtext jp">教室＿＿音楽が聞こえます。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">に（方向感用错）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">から（声音的出处）</span></div>
+      </div>
+      <div class="why">音乐是「<b>从教室那边传出来</b>」的——起点/来源用 <b>から</b>。に 表示「到达点或存在点」，「教室に音楽が聞こえる」会被理解成「声音往教室聚集」，不自然。</div>
+      <div class="rule"><b>规则</b>：<b>から＝起点・来源</b>（时间・空间・人），<b>まで＝终点</b>，<b>に＝到达点</b>。感官来源（見える・聞こえる 的出处）固定用 から。</div>
+      <h3>例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">教室から音楽が聞こえます。</td><td>从教室传来音乐声。</td><td>本题：听觉来源</td></tr>
+        <tr><td class="jp">窓から風が入ります。</td><td>风从窗户进来。</td><td>空间起点</td></tr>
+        <tr><td class="jp">ここから富士山が見えます。</td><td>从这里能看见富士山。</td><td>视觉来源（呼应 q40）</td></tr>
+        <tr><td class="jp">友達からプレゼントをもらいました。</td><td>收到了朋友的礼物。</td><td>人的来源（=友達に〜もらう）</td></tr>
+        <tr><td class="jp">先生から返事が来ました。</td><td>老师那边来了回信。</td><td>来る 的出处用から</td></tr>
+        <tr><td class="jp">九時から会議が始まります。</td><td>会议九点开始。</td><td>时间起点（呼应短文完形 q78）</td></tr>
+        <tr><td class="jp">先生から返事をいただきました。</td><td>从老师那里得到了回信。</td><td>人做来源＋自谦语（呼应 id561 いただく）</td></tr>
+      </table>
+      <h3>から・に・を 来源三兄弟</h3>
+      <table>
+        <tr><th>助词</th><th>方向感</th><th>例句</th></tr>
+        <tr><td>から</td><td>从这里出来</td><td class="jp">教室から音楽が聞こえる。</td></tr>
+        <tr><td>に</td><td>向这里到达/存在</td><td class="jp">教室に学生がいる。</td></tr>
+        <tr><td>を</td><td>从这里离开</td><td class="jp">家を出ます。</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：見える・聞こえる・もらう・来る 的「源头」一律 から；「终点」才是 に。</div>
+    </div>
+  </details>
+
+  <details class="qcard" id="q55" open>
+    <summary><span class="qno">q55</span><span class="badge bN5">N5</span><span class="tag">固定搭配</span>風邪を引く</summary>
+    <div class="body">
+      <div class="qtext jp">風邪＿＿引いたので、休みました。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">が</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">を</span></div>
+      </div>
+      <div class="why">「引く」是他动词，需要宾语；<b>風邪を引く＝感冒</b>是整体固定搭配（惯用句），汉字「引」取「招来、惹上」的意思——「把感冒招到身上」，所以感冒是<b>宾语</b>，用を。が 会让句子变成「感冒自己引发了什么」，不成立。</div>
+      <div class="rule"><b>规则</b>：惯用搭配要当<b>一个整词</b>背：<b>風邪を引く＝感冒</b>（汉字「引」取「招来、惹上」之意）。类似「名词＋を＋动词」的固定搭配有一整族（下表），不要逐字翻译，直接整体记。</div>
+      <h3>例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">風邪を引いたので、学校を休みました。</td><td>感冒了所以没去上学。</td><td>本题＋学校を休む（呼应 q24）</td></tr>
+        <tr><td class="jp">風邪を引かないように、気をつけてください。</td><td>请注意别感冒。</td><td>ないように（呼应 q64）</td></tr>
+        <tr><td class="jp">風邪を引いて、熱が出ました。</td><td>感冒发烧了。</td><td>串联短文 q71 的句式</td></tr>
+        <tr><td class="jp">「どうしたんですか。」「風邪です。」</td><td>「怎么了？」「感冒了。」</td><td>回答时说 風邪です，不说 風邪があります</td></tr>
+      </table>
+      <h3>「名词＋を＋する」固定搭配族</h3>
+      <table>
+        <tr><th>搭配</th><th>意思</th><th>例句</th></tr>
+        <tr><td class="jp">風邪を引く</td><td>感冒</td><td class="jp">風邪を引きました。</td></tr>
+        <tr><td class="jp">シャワーを浴びる</td><td>冲澡</td><td class="jp">毎晩シャワーを浴びます。</td></tr>
+        <tr><td class="jp">買い物をする</td><td>买东西</td><td class="jp">週末スーパーで買い物をします。</td></tr>
+        <tr><td class="jp">散歩をする</td><td>散步</td><td class="jp">公園を散歩します（动词）/ 公園で散歩をします（名词）。</td></tr>
+        <tr><td class="jp">宿題をする</td><td>做作业</td><td class="jp">宿題をしてから遊びます。</td></tr>
+        <tr><td class="jp">手を洗う</td><td>洗手</td><td class="jp">食事の前に手を洗います。</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：引く 他动词 → 感冒是宾语 → 風邪<b>を</b>引く。当成一个整词背，别给 が 留位置。</div>
+    </div>
+  </details>
+
+  <!-- ================= 問題7 文法形式 ================= -->
+  <h2 class="sect" id="sec-s7"><span class="num">問題7</span>文法形式（错 6 题・最大弱项）</h2>
+
+  <details class="qcard" id="q60" open>
+    <summary><span class="qno">q60</span><span class="badge bN4">N4</span><span class="tag">句型接续</span>なくてはなりません（必须）</summary>
+    <div class="body">
+      <div class="qtext jp">明日早く出かけるので、起き＿＿なりません。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">起きなかった（过去形接不上）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">起きなくては</span></div>
+      </div>
+      <div class="why">句型是「<b>ない形＋くては／ば なりません</b>」。你选的 なかった 是<b>过去形</b>——句型里要的是 ない形（未发生），接续直接断了：「起きなかったなりません」不成立。</div>
+      <div class="rule"><b>规则</b>：<b>〜なければなりません ＝ 〜なくてはなりません</b>（书面，可互换）＝「必须做…」。口语还有 〜ないといけません → 〜なきゃ。</div>
+      <h3>接续变化表</h3>
+      <table>
+        <tr><th>动词</th><th>ない形</th><th>なければなりません</th><th>なくてはなりません</th></tr>
+        <tr><td class="jp">起きる</td><td class="jp">起きない</td><td class="jp">起き<b>なければ</b>なりません</td><td class="jp">起き<b>なくては</b>なりません</td></tr>
+        <tr><td class="jp">行く</td><td class="jp">行かない</td><td class="jp">行かなければなりません</td><td class="jp">行かなくてはなりません</td></tr>
+        <tr><td class="jp">する</td><td class="jp">しない</td><td class="jp">しなければなりません</td><td class="jp">しなくてはなりません</td></tr>
+        <tr><td class="jp">来る</td><td class="jp">こない</td><td class="jp">来（こ）なければなりません</td><td class="jp">来（こ）なくてはなりません</td></tr>
+      </table>
+      <h3>例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">明日早く出かけるので、起きなくてはなりません。</td><td>明天要早出门，所以必须早起。</td><td>本题</td></tr>
+        <tr><td class="jp">もう十一時です。帰らなければなりません。</td><td>已经十一点了，必须回去了。</td><td>なければ 更常用</td></tr>
+        <tr><td class="jp">薬を毎日飲まなくてはなりません。</td><td>必须每天吃药。</td><td>飲む→飲ま＋ない</td></tr>
+        <tr><td class="jp">明日までにレポートを出さなければなりません。</td><td>必须在明天之前交报告。</td><td>串联 までに（q49）</td></tr>
+        <tr><td class="jp">時間がないから、急がなくてはなりません。</td><td>没时间了，必须抓紧。</td><td>急ぐ→急が＋ない（あ段）</td></tr>
+        <tr><td class="jp">明日早いから、早く寝なきゃ。</td><td>明天要早起，得早点睡。</td><td>口语 なきゃ（N4 认识即可）</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：「必须」句型只认 ない形：〜なければ／〜なくては＋なりません。见到过去形 なかった 直接排除。</div>
+    </div>
+  </details>
+
+  <details class="qcard" id="q61" open>
+    <summary><span class="qno">q61</span><span class="badge bN5">N5</span><span class="tag">が vs を</span>ピアノができます（能力）</summary>
+    <div class="body">
+      <div class="qtext jp">田中さんはピアノ＿＿できます。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">を（「弹钢琴」的动作记串了）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">が</span></div>
+      </div>
+      <div class="why">「できます」是<b>能力・可能</b>表达：「会弹钢琴」说的不是「弹」这个动作，而是「具备这个能力」。能力对象用 <b>が</b>。を 留给真正的动作句「ピアノ<b>を</b>弾きます（弹钢琴）」。</div>
+      <div class="rule"><b>规则</b>：<b>名词＋ができます</b>（会…）；<b>动词辞书形＋ことができます</b>（会做…）。可能动词（読める・書ける・泳げる）的对象也用 が。</div>
+      <h3>例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">田中さんはピアノができます。</td><td>田中会弹钢琴。</td><td>本题</td></tr>
+        <tr><td class="jp">姉は日本語ができます。</td><td>姐姐会说日语。</td><td>语言能力</td></tr>
+        <tr><td class="jp">妹は泳ぐことができます。</td><td>妹妹会游泳。</td><td>辞书形＋ことができる</td></tr>
+        <tr><td class="jp">ここで写真を撮ることができます。</td><td>这里可以拍照。</td><td>呼应 q59 的撮る</td></tr>
+        <tr><td class="jp">田中さんはピアノを弾きます。</td><td>田中弹钢琴。</td><td>动作句才用を（対比）</td></tr>
+        <tr><td class="jp">わたしは漢字が読めます。</td><td>我能读汉字。</td><td>可能形＋が</td></tr>
+        <tr><td class="jp">料理ができましたよ。</td><td>饭做好啦。</td><td>出来る 另一义「做好」（呼应 q50）</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：できます／読めます 前面找 が；弹・写・做 等<b>动作</b>本身才用を。「能力看 が，动作看 を」。</div>
+    </div>
+  </details>
+
+  <details class="qcard" id="q65" open>
+    <summary><span class="qno">q65</span><span class="badge bN4">N4</span><span class="tag">て形复合句型</span>ておく＝提前准备</summary>
+    <div class="body">
+      <div class="qtext jp">パーティーの前にもっと料理を作っ＿＿います。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">てみき（形式错误，不存在这个形）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">ておき（ておきます）</span></div>
+      </div>
+      <div class="why">「〜ておく」＝<b>为了之后方便，提前做好</b>。「聚会<b>之前</b>多做点菜」正是「提前准备」的场景。你选的「てみき」是把 てみる（试试）和别的尾巴混拼了——不存在这个形式。</div>
+      <div class="rule"><b>规则</b>：<b>て形＋おく</b>＝事先做好～（为将来做准备）。ておきます／ておきました／ておいて。</div>
+      <h3>て形复合句型四兄弟（本题组的核心！）</h3>
+      <table>
+        <tr><th>句型</th><th>意思</th><th>例句</th></tr>
+        <tr><td class="jp"><b>〜ておく</b></td><td>提前做好准备</td><td class="jp">パーティーの前に料理を作っておきます。</td></tr>
+        <tr><td class="jp"><b>〜てしまう</b></td><td>做完／遗憾做完（→q66）</td><td class="jp">傘を電車に忘れてしまいました。</td></tr>
+        <tr><td class="jp"><b>〜てみる</b></td><td>试着做做看</td><td class="jp">この料理を食べてみてください。</td></tr>
+        <tr><td class="jp"><b>〜ていく</b></td><td>（变化/动作）持续下去</td><td class="jp">これから寒くなっていきます。</td></tr>
+        <tr><td class="jp"><b>〜てある</b></td><td>（有人做好后的）结果状态</td><td class="jp">窓が開けてあります。</td></tr>
+      </table>
+      <h3>ておく 例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">パーティーの前にもっと料理を作っておきます。</td><td>聚会前再多做点菜备着。</td><td>本题</td></tr>
+        <tr><td class="jp">先にホテルを予約しておきました。</td><td>提前订好了酒店。</td><td>旅行前准备</td></tr>
+        <tr><td class="jp">お客さんが来る前に部屋を掃除しておきます。</td><td>客人来之前先把房间打扫好。</td><td>掃除＋ておく（呼应 q26）</td></tr>
+        <tr><td class="jp">忘れないように、メモをしておきます。</td><td>为了不忘，先做个备忘。</td><td>串联 q64 のように</td></tr>
+        <tr><td class="jp">ビールを冷蔵庫に入れておいてください。</td><td>请先把啤酒放进冰箱。</td><td>ておいて 请求形</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：见「前に（之前）」「先に（先）」→ 大概率 ておく（提前准备）；见「全部・残念」→ てしまう；见「〜てみて」→ 试试。</div>
+    </div>
+  </details>
+
+  <details class="qcard" id="q66" open>
+    <summary><span class="qno">q66</span><span class="badge bN4">N4</span><span class="tag">て形复合句型</span>てしまう＝遗憾地做完了</summary>
+    <div class="body">
+      <div class="qtext jp">たいせつな傘を電車に忘れ＿＿。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">てみました（=试着忘掉？意思不通）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">てしまいました</span></div>
+      </div>
+      <div class="why">「把重要雨伞忘在电车上」是<b>令人懊悔的既成事实</b>——てしまう 的两大用法之一：<b>遗憾、懊悔</b>。てみました（试着做）用在这里语义完全不通：谁会「试着把伞忘掉」？</div>
+      <div class="rule"><b>规则</b>：<b>てしまう</b>①遗憾/懊悔（忘れてしまった…）；②彻底完成（全部食べてしまった）。口语变成「〜ちゃった」。</div>
+      <h3>例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">たいせつな傘を電車に忘れてしまいました。</td><td>把重要的伞忘在电车上了。</td><td>本题：遗憾</td></tr>
+        <tr><td class="jp">財布をなくしてしまいました。</td><td>钱包丢了。</td><td>なくす＋てしまう</td></tr>
+        <tr><td class="jp">ケーキを全部食べてしまいました。</td><td>把蛋糕全吃完了。</td><td>彻底完成</td></tr>
+        <tr><td class="jp">電車の中で眠ってしまいました。</td><td>在电车上睡着了（坐过站）。</td><td> unintended 后果</td></tr>
+        <tr><td class="jp">宿題を忘れてしまって、先生に謝りました。</td><td>忘了作业，向老师道了歉。</td><td>串联 q36・謝る</td></tr>
+        <tr><td class="jp">「傘どうしたの？」「忘れちゃった。」</td><td>「伞呢？」「忘带啦。」</td><td>口语 ちゃった</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：坏结果＋已经发生 → てしまいました。 看到「忘れる・なくす・壊す・遅れる」→ 条件反射找 てしまう。</div>
+    </div>
+  </details>
+
+  <details class="qcard" id="q67" open>
+    <summary><span class="qno">q67</span><span class="badge bN4">N4</span><span class="tag">句型接续</span>なくてもいいです（不必做）</summary>
+    <div class="body">
+      <div class="qtext jp">明日は日曜日ですから、学校に行か＿＿いいです。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">なければ（行かなければいいです ✗ 不成立）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">なくても（行かなくてもいいです）</span></div>
+      </div>
+      <div class="why">「〜てもいいです」是「<b>做…也可以</b>」的许可句型；接 ない形后变成「<b>不做也可以</b>」。你选的 なければ 后面只能接 なりません（必须句），「行かなければいいです」不是日语。三个「ない形句型」要分组背：</div>
+      <div class="rule"><b>三兄弟对照</b>：<b>行かなければなりません</b>（必须去）＝ <b>行かなくてはなりません</b>；<b>行かなくてもいいです</b>（不去也行）；<b>行かないほうがいいです</b>（最好别去）。中间的接续一字都不能换。</div>
+      <h3>ない形句型对照表</h3>
+      <table>
+        <tr><th>句型</th><th>意思</th><th>例句</th></tr>
+        <tr><td class="jp">〜なければ／なくては なりません</td><td>必须</td><td class="jp">薬を飲まなければなりません。</td></tr>
+        <tr><td class="jp"><b>〜なくても いいです</b></td><td>不做也可以</td><td class="jp">明日は来なくてもいいです。</td></tr>
+        <tr><td class="jp">〜ないほうが いいです</td><td>最好不做</td><td class="jp">夜遅くゲームをしないほうがいいです。</td></tr>
+        <tr><td class="jp">〜ても いいですか</td><td>可以做…吗（许可）</td><td class="jp">ここに座ってもいいですか。</td></tr>
+        <tr><td class="jp">〜ては いけません</td><td>不可以做（禁止，试卷 q62）</td><td class="jp">ここでたばこを吸ってはいけません。</td></tr>
+      </table>
+      <h3>例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">明日は日曜日ですから、学校に行かなくてもいいです。</td><td>明天是星期天，不去学校也行。</td><td>本题</td></tr>
+        <tr><td class="jp">時間がありますから、急がなくてもいいですよ。</td><td>有时间，不用急。</td><td>急ぐ→急が＋なくても</td></tr>
+        <tr><td class="jp">この本は買わなくてもいいです。図書館にあります。</td><td>这本书不用买，图书馆有。</td><td>買う→買わ＋ない（わ！）</td></tr>
+        <tr><td class="jp">熱が下がりました。もう薬を飲まなくてもいいですよ。</td><td>烧退了，不用再吃药了。</td><td>与必须句切换对照</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：「不做也行」＝なくてもいい；「必须」＝なければ／なくては＋なりません。どちらも ない形出发，后半段不能互换。</div>
+    </div>
+  </details>
+
+  <details class="qcard" id="q68" open>
+    <summary><span class="qno">q68</span><span class="badge bN4">N4</span><span class="tag">句型接续</span>たほうがいい（建议）</summary>
+    <div class="body">
+      <div class="qtext jp">熱があります。病院へ行っ＿＿ほうがいいですよ。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">行っの（の 不能接ほうがいい）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">行った（た形＋ほうがいい）</span></div>
+      </div>
+      <div class="why">「〜たほうがいい」＝<b>最好做…</b>（建议），前接<b>た形</b>。你选的「行っの」什么句型都不是——建议句型只认两个尾巴：<b>たほうがいい</b>（最好做）和 <b>ないほうがいい</b>（最好别做）。</div>
+      <div class="rule"><b>规则</b>：<b>た形＋ほうがいいです</b>（最好做…）；<b>ない形＋ほうがいいです</b>（最好别做…）。注意否定建议是「ないほうがいい」，不是「なかったほうがいい」（后者也成立但语气不同，N4 先记前者）。</div>
+      <h3>例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">熱があります。病院へ行ったほうがいいですよ。</td><td>你发烧了，最好去医院。</td><td>本题：行く→行った</td></tr>
+        <tr><td class="jp">もっと野菜を食べたほうがいいです。</td><td>最好多吃点蔬菜。</td><td>食べる→食べた</td></tr>
+        <tr><td class="jp">夜遅くまでゲームをしないほうがいいです。</td><td>最好别打游戏打到深夜。</td><td>否定建议：ないほうがいい</td></tr>
+        <tr><td class="jp">明日は早いから、今晩早く寝たほうがいいですよ。</td><td>明天要早起，今晚最好早点睡。</td><td>寝る→寝た</td></tr>
+        <tr><td class="jp">風邪ですから、お風呂に入らないほうがいいです。</td><td>感冒了，最好别泡澡。</td><td>串联 q55 風邪</td></tr>
+        <tr><td class="jp">詳しい人は田中さんに聞いたほうがいいです。</td><td>最好去问更清楚的田中。</td><td>聞く→聞いた（促音便）</td></tr>
+      </table>
+      <h3>「建议・必须・许可」句型总览</h3>
+      <table>
+        <tr><th>句型</th><th>接续</th><th>意思</th></tr>
+        <tr><td class="jp">〜たほうがいい</td><td>た形</td><td>最好做…</td></tr>
+        <tr><td class="jp">〜ないほうがいい</td><td>ない形</td><td>最好别做…</td></tr>
+        <tr><td class="jp">〜なければなりません</td><td>ない形＋なければ</td><td>必须…</td></tr>
+        <tr><td class="jp">〜なくてもいい</td><td>ない形＋ても</td><td>不做也行</td></tr>
+        <tr><td class="jp">〜てもいいですか</td><td>て形＋も</td><td>可以做…吗</td></tr>
+        <tr><td class="jp">〜てはいけません</td><td>て形＋は</td><td>不可以…</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：ほうがいい 只接 た形／ない形 两兄弟：「最好做」た、「最好别」ない。中间绝不插 の・て。</div>
+    </div>
+  </details>
+
+  <!-- ================= 問題8 組み立て ================= -->
+  <h2 class="sect" id="sec-s8"><span class="num">問題8</span>組み立て（错 2 题）</h2>
+
+  <details class="qcard" id="q69" open>
+    <summary><span class="qno">q69</span><span class="badge bN4">N4</span><span class="tag">并列助词と</span>パンと牛乳を 必须连在一起</summary>
+    <div class="body">
+      <div class="qtext jp">毎朝、＿＿ ＿＿ ★＿＿ ＿＿。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择（★＝コンビニで）</span><span class="jp">毎朝、パンと コンビニで 牛乳を 食べます → 「パンと」的と悬空 ✗</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案（★＝牛乳を）</span><span class="jp">毎朝、コンビニで パンと 牛乳を 食べます。</span></div>
+      </div>
+      <div class="why"><b>と 用来连接两个名词，两边都不能空</b>：「パンと」后面必须紧跟「牛乳を」。你把 コンビニで 插在中间，と 就悬空了。另外记住日语的基本语序：<b>时间 → 地点 → 对象 → 动词</b>，场所（コンビニで）要放在宾语前面。</div>
+      <div class="rule"><b>规则</b>：①并列助词 と・や 像胶水，粘着两个名词，中间不能插别的成分；②句子成分顺序：时间（毎朝）→ 场所（コンビニで）→ 宾语（パンと牛乳を）→ 动词（食べます）。</div>
+      <h3>と 并列例句</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">毎朝、コンビニでパンと牛乳を食べます。</td><td>每天早上在便利店吃面包喝牛奶。</td><td>本题完整句（排序练习以题目给定的动词形为准）</td></tr>
+        <tr><td class="jp">家で犬と猫を飼っています。</td><td>家里养着狗和猫。</td><td>と 连接两只宠物（呼应 q25 飼う）</td></tr>
+        <tr><td class="jp">夏と秋が好きです。</td><td>喜欢夏天和秋天。</td><td>と 连接两个季节</td></tr>
+        <tr><td class="jp">友達と映画を見ました。</td><td>和朋友看了电影。</td><td>注意：这里的と是「和（人）一起」，不是并列宾语！</td></tr>
+        <tr><td class="jp">机の上に本とペンがあります。</td><td>桌上有书和笔。</td><td>存在句＋并列（呼应 q45・q50）</td></tr>
+      </table>
+      <h3>排序三步法（本题型通用）</h3>
+      <table>
+        <tr><th>步骤</th><th>操作</th></tr>
+        <tr><td>① 找胶水</td><td>と・や・の・〜て 等「必须粘着」的成分先配对（パンと＋牛乳を）</td></tr>
+        <tr><td>② 排大块</td><td>时间 → 场所 → 对象 → 动词，把配好的块按顺序放</td></tr>
+        <tr><td>③ 验★</td><td>按完整句读一遍，确认★位置的成分</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：と 是胶水——「Aと」必须紧贴「B」。排序先粘胶水，再排「时→地→物→动」。</div>
+    </div>
+  </details>
+
+  <details class="qcard" id="q72" open>
+    <summary><span class="qno">q72</span><span class="badge bN4">N4</span><span class="tag">语序</span>动词收尾・修饰节在前</summary>
+    <div class="body">
+      <div class="qtext jp">先生に ＿＿ ＿＿ ＿＿ ★＿＿。</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择（★＝本を）</span><span class="jp">先生に 先週 借りた 返します 本を → 句子以名词结尾 ✗</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案（★＝返します）</span><span class="jp">先生に 先週 借りた 本を 返します。</span></div>
+      </div>
+      <div class="why">日语句子<b>动词（述语）永远在最后</b>——「〜本を」结尾的句子根本没说完。另外「借りた（借来的）」是修饰「本」的<b>连体修饰节</b>，必须放在「本」前面：借りた本＝（向老师）借的书。</div>
+      <div class="rule"><b>规则</b>：①句末必须是动词／い形容词／名词＋です（述语）；②「动词た形／ない形＋名词」的修饰节紧跟名词；③に（对象）等补充成分放在修饰节之前。公式：<b>先生に ＋（修饰节）＋ 名词を ＋ 动词</b>。</div>
+      <h3>同结构例句（可以拿来做排序口头练习）</h3>
+      <table>
+        <tr><th>完整句</th><th>结构拆解</th></tr>
+        <tr><td class="jp">先生に先週借りた本を返します。</td><td>对象に → 时间 → 修饰节（借りた）→ 本を → 动词</td></tr>
+        <tr><td class="jp">わたしはきのう買った本を読みます。</td><td>主语 → 时间 → 買った → 本を → 読みます</td></tr>
+        <tr><td class="jp">これは母が作ったケーキです。</td><td>主题 → 修饰节（母が作った）→ 名词 → です（呼应试卷 q70）</td></tr>
+        <tr><td class="jp">図書館で借りた雑誌を返しました。</td><td>场所で → 借りた → 雑誌を → 返しました</td></tr>
+        <tr><td class="jp">友達に貸したお金を返してもらいました。</td><td>に → 貸した → お金を → 返してもらう（N4 少进阶）</td></tr>
+      </table>
+      <h3>★ 题通用的两个铁律</h3>
+      <table>
+        <tr><th>铁律</th><th>判断方法</th></tr>
+        <tr><td>动词收尾</td><td>以「〜を・〜に・〜が」等助词结尾的分句，绝不可能是最后一格</td></tr>
+        <tr><td>修饰节贴名词</td><td>「た形・ない形・ている形」开头的分句，后面必须紧跟一个名词</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：日语是「动词在最后」的语言。排序时先把「句末动词」钉死，再往前倒推修饰节和名词。</div>
+    </div>
+  </details>
+
+  <!-- ================= 問題9 短文完形 ================= -->
+  <h2 class="sect" id="sec-s9"><span class="num">問題9</span>短文完形（错 1 题）</h2>
+
+  <details class="qcard" id="q79" open>
+    <summary><span class="qno">q79</span><span class="badge bN5">N5</span><span class="tag">语境词义</span>夜空＝暗い空</summary>
+    <div class="body">
+      <div class="qtext jp">短文の（4）：「九時ごろ、＿＿空に大きな花火が上がりました。」</div>
+      <div class="cmp">
+        <div class="box bad"><span class="lbl">✗ 你的选择</span><span class="jp">明るい（与「放烟花的时间」矛盾）</span></div>
+        <div class="box good"><span class="lbl">✓ 正确答案</span><span class="jp">暗い</span></div>
+      </div>
+      <div class="why">短文完形题先<b>锁定时间线索</b>：前文是「午後六時」开始、「九時ごろ」放烟花——晚上九点当然是<b>黑夜</b>。「暗い空に花火が上がる」是固定画面；「明るい空」是白天，和放烟花矛盾。完形题里形容词题几乎都靠<b>前后文时间・场景</b>锁定。</div>
+      <div class="rule"><b>规则</b>：做（　）填空时，先圈出<b>时间词・场景词</b>（九時ごろ・夜・夏…），再让选项与之匹配。反义词对（暗い⇄明るい）常被拿来当干扰项——考的就是你有没有读时间。</div>
+      <h3>例句精讲</h3>
+      <table>
+        <tr><th>例句</th><th>翻译</th><th>要点</th></tr>
+        <tr><td class="jp">暗い空に大きな花火が上がりました。</td><td>漆黑的夜空升起了大大的烟花。</td><td>本题</td></tr>
+        <tr><td class="jp">夜の道は暗いですから、気をつけてください。</td><td>夜里的路很暗，请小心。</td><td>时间＋暗い</td></tr>
+        <tr><td class="jp">電気をつけて、部屋を明るくしました。</td><td>开了灯，把房间弄亮了。</td><td>明るく（副词形）＋する</td></tr>
+        <tr><td class="jp">暗い部屋で本を読むのは目に悪いです。</td><td>在暗的房间看书伤眼睛。</td><td>〜のは（N4 名词化）</td></tr>
+        <tr><td class="jp">空が明るくなってきました。</td><td>天空渐渐亮起来了。</td><td>てきました（试卷 q12 变化）</td></tr>
+      </table>
+      <h3>反义词对（N5・N4 高频）</h3>
+      <table>
+        <tr><th>组</th><th>反义对</th></tr>
+        <tr><td>明暗</td><td class="jp">暗い ⇄ 明るい</td></tr>
+        <tr><td>大小宽窄</td><td class="jp">広い ⇄ 狭い ／ 大きい ⇄ 小さい</td></tr>
+        <tr><td>重轻长短</td><td class="jp">重い ⇄ 軽い ／ 長い ⇄ 短い</td></tr>
+        <tr><td>远近新旧</td><td class="jp">遠い ⇄ 近い ／ 古い ⇄ 新しい</td></tr>
+        <tr><td>忙闲冷热</td><td class="jp">忙しい ⇄ 暇（ひま） ／ 暑い・熱い ⇄ 寒い・冷たい</td></tr>
+      </table>
+      <div class="memo"><b>记忆卡</b>：完形选形容词 = 先找时间与场景（九時＋花火 → 夜 → 暗い）。反义词常常就是干扰项。</div>
+    </div>
+  </details>
+
+  <!-- ================= 复习清单 ================= -->
+  <h2 class="sect"><span class="num">附</span>复习清单与建议</h2>
+  <section class="card">
+    <h3 style="margin-top:0;">建议复习顺序（按失分权重）</h3>
+    <table>
+      <tr><th>#</th><th>考点</th><th>错题</th><th>对应词库词／手册</th><th>建议动作</th></tr>
+      <tr><td>1</td><td>て形复合句型：ておく・てしまう</td><td>q65 q66</td><td>しまう（词库 id498）</td><td>背熟「四兄弟」各 3 例句</td></tr>
+      <tr><td>2</td><td>ない形句型：なければ／なくてもいい／ないほうがいい</td><td>q60 q67 q68</td><td>—（句型）</td><td>默写「三兄弟」对照表</td></tr>
+      <tr><td>3</td><td>能力・可能：ができます／読める</td><td>q61</td><td>出来る（id388）</td><td>が⇄を 对照朗读</td></tr>
+      <tr><td>4</td><td>まで vs までに</td><td>q49</td><td>—（助词）</td><td>按「持续／瞬间」分类 10 个动词</td></tr>
+      <tr><td>5</td><td>に・で 分工（存在/出现 vs 动作）</td><td>q50</td><td>—（助词）</td><td>「〜に〜がある／出来る」造句</td></tr>
+      <tr><td>6</td><td>を 移动路径・から 来源</td><td>q51 q52</td><td>—（助词）</td><td>朗读 本考点例句各 5 遍</td></tr>
+      <tr><td>7</td><td>風邪を引く 等固定搭配</td><td>q55</td><td>風邪（id649）</td><td>把「名词＋を＋する」族抄一遍</td></tr>
+      <tr><td>8</td><td>聞こえる／見える（非意志）</td><td>q40</td><td>聞こえる（id620）・見える（id610）</td><td>对照 聞く（id188）复习</td></tr>
+      <tr><td>9</td><td>撮る／取る 同音异义</td><td>q20</td><td>撮る（id207）・取る（id87）</td><td>各写 3 个搭配</td></tr>
+      <tr><td>10</td><td>自他对应：開ける/開く・閉める/閉まる</td><td>q21</td><td>開ける（id259）・閉まる（id321）等</td><td>手册 V5 对照表通读</td></tr>
+      <tr><td>11</td><td>促音・清浊：喫茶店</td><td>q2</td><td>喫茶店（id5）</td><td>朗读促音词组表</td></tr>
+      <tr><td>12</td><td>日期特读（八日 ようか）</td><td>q9</td><td>八日（id226）等</td><td>默写日期 1〜10＋14＋20</td></tr>
+      <tr><td>13</td><td>★排序：と 胶水・动词收尾</td><td>q69 q72</td><td>—（题型技巧）</td><td>用「三步法」重排本卷 7 题</td></tr>
+      <tr><td>14</td><td>语境词义：暗い</td><td>q79</td><td>暗い（id143）</td><td>反义词对表朗读</td></tr>
+    </table>
+    <p class="src">词库 id 对应 data_store/words.yaml，可用 CLI 复习工具针对性过词；手册编号见 docs/vocab-synonyms.md（V5＝开/关、V8＝とる、V9＝听/问）。</p>
+    <div class="rule"><b>下次目标</b>：文法形式与助词合计丢了 11 分，是 76% → 90% 的主要空间。把上面 1〜6 号考点各刷 10 个例句后，直接重做本卷对比成绩。</div>
+  </section>
+
+  <footer class="foot">
+    本页面由第 1 次模拟成绩（id: 1796103843840）生成 ・ 例句 N5〜N4 ・ 生成日期 2026-12-01<br>
+    配套：N4N5模拟考试/index.html（再战用）・ docs/vocab-synonyms.md（辨析手册）
+  </footer>
+</div>
+</body>
+</html>
