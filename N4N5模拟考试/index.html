@@ -60,6 +60,15 @@
   .opt:hover{border-color:var(--accent); background:var(--accent-soft);}
   .opt.sel{border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 2px var(--accent-soft);}
   .opt.sel .opt-k{background:var(--accent); color:#fff;}
+  .opt.correct{border-color:var(--ok); background:var(--ok-bg);}
+  .opt.picked{border-color:var(--ng); background:var(--ng-bg);}
+  .opt .mark{font-weight:700; font-size:12.5px; flex:none; white-space:nowrap;}
+  .opt .mark.good{color:var(--ok);}
+  .opt .mark.bad{color:var(--ng);}
+  .qcard.locked .opt{cursor:default;}
+  .qcard.locked .opt:hover{border-color:var(--line); background:#fafafa;}
+  .qcard.locked .opt.correct:hover{border-color:var(--ok); background:var(--ok-bg);}
+  .qcard.locked .opt.picked:hover{border-color:var(--ng); background:var(--ng-bg);}
   .opt-k{display:inline-block; min-width:24px; text-align:center; border-radius:6px;
     background:#e5e7eb; color:#4b5563; font-weight:700; font-size:13.5px; padding:0 6px; flex:none;}
   .opt .opt-sent{display:block; font-size:15px;}
@@ -138,6 +147,9 @@
       <span class="pill" id="progPill">已答 0 / 80</span>
       <span class="pill timer" id="timerPill">00:00</span>
       <label style="font-size:13.5px; display:inline-flex; align-items:center; gap:5px;">
+        <input type="checkbox" id="instantChk" checked> 练习模式（立即显示答案）
+      </label>
+      <label style="font-size:13.5px; display:inline-flex; align-items:center; gap:5px;">
         <input type="checkbox" id="examModeChk"> 60 分钟考试模式
       </label>
       <span style="flex:1"></span>
@@ -155,7 +167,8 @@
       <h2 style="margin-top:0;">受験案内（考前说明）</h2>
       <ul style="font-size:14.5px; margin:8px 0 0; padding-left:22px;">
         <li>共 <b>9 个大题、80 题</b>，每题 4 个选项、<b>唯一正确答案</b>，交卷后自动判分。</li>
-        <li>答题过程中<b>不显示对错</b>；每题可随时修改，也可以中途关闭页面——<b>作答进度会自动保存在浏览器里</b>，下次打开点「继续作答」即可接着做。</li>
+        <li><b>练习模式（默认开启）</b>：每题选完立刻标出正误并显示解析，该题锁定；想模拟真实考试可取消勾选，改为交卷后统一判分。</li>
+        <li>每题可随时修改（作答前）；中途关闭页面也没关系——<b>作答进度会自动保存在浏览器里</b>，下次打开点「继续作答」即可接着做。</li>
         <li>默认显示累计用时；勾选「60 分钟考试模式」后变为倒计时（到 0 只提示，不强制交卷）。</li>
         <li>交卷后可查看逐题解析、错题涉及的词库词；成绩会写入「成绩记录」，支持导出 / 导入 JSON 备份。</li>
       </ul>
@@ -1630,6 +1643,7 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 let answers = new Array(N).fill(null);
 let elapsed = 0;          // 累计用时 ms
 let examMode = false;
+let instantMode = true;   // 练习模式：每题立即显示答案
 let finished = false;     // 当前会话是否已交卷
 let lastSave = 0;
 let currentAttemptId = null;
@@ -1665,7 +1679,7 @@ function renderExam(){
       const body = `<span class="opt-sent jp">${esc(op)}</span>`;
       html += `<button class="opt" data-q="${qi}" data-i="${oi}"><span class="opt-k">${oi+1}</span>${body}</button>`;
     });
-    html += `</div></section>`;
+    html += `</div><div class="qexp"></div></section>`;
   });
   list.innerHTML = html;
   list.querySelectorAll(".opt").forEach(btn=>{
@@ -1695,16 +1709,80 @@ function updateNav(){
     b.classList.toggle("done", answers[parseInt(b.dataset.q,10)] !== null);
   });
   const done = answers.filter(a=>a!==null).length;
-  $("#progPill").textContent = `已答 ${done} / ${N}`;
+  $("#progPill").textContent = instantMode
+    ? `已答 ${done} / ${N} · 对 ${countRight()}`
+    : `已答 ${done} / ${N}`;
+}
+function countRight(){
+  let c = 0;
+  EXAM.questions.forEach((qq, qi)=>{ if(answers[qi] === qq.ans) c++; });
+  return c;
 }
 function selectAnswer(qi, oi){
   if(finished) return;
+  if(instantMode && answers[qi] !== null) return;   // 练习模式：已判分的题锁定
   answers[qi] = oi;
-  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(b=>{
-    b.classList.toggle("sel", parseInt(b.dataset.i,10) === oi);
-  });
+  if(instantMode){
+    revealQuestion(qi);
+  } else {
+    document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(b=>{
+      b.classList.toggle("sel", parseInt(b.dataset.i,10) === oi);
+    });
+  }
   updateNav();
   saveProgress(true);
+}
+/* 练习模式：立即显示对错与解析，并锁定该题 */
+function revealQuestion(qi){
+  const qq = EXAM.questions[qi];
+  const a = answers[qi];
+  const card = document.getElementById("qc-" + qq.n);
+  if(!card) return;
+  card.classList.add("locked");
+  card.querySelectorAll(".opt").forEach(b=>{
+    const i = parseInt(b.dataset.i, 10);
+    b.classList.remove("sel");
+    const s = b.querySelector(".opt-sent");
+    if(i === qq.ans){
+      b.classList.add("correct");
+      if(s && !s.querySelector(".mark")) s.insertAdjacentHTML("beforeend", '　<b class="mark good">✓ 正解</b>');
+    } else if(i === a){
+      b.classList.add("picked");
+      if(s && !s.querySelector(".mark")) s.insertAdjacentHTML("beforeend", '　<b class="mark bad">✗ 你的选择</b>');
+    }
+  });
+  const expDiv = card.querySelector(".qexp");
+  if(expDiv){
+    const verdict = a === qq.ans
+      ? '<span class="good">正解！</span>　'
+      : `<span class="bad">残念！正确答案是第 ${qq.ans + 1} 项。</span>　`;
+    expDiv.innerHTML = verdict + qq.exp +
+      (qq.word ? `<br>词库：${qq.word.kanji ? esc(qq.word.kanji) + "（" + esc(qq.word.kana) + "）" : esc(qq.word.kana)}＝${esc(qq.word.meaning)}` : "");
+    expDiv.style.display = "block";
+  }
+}
+/* 按当前模式同步全部题卡的显示状态（模式切换 / 恢复进度时调用） */
+function applyModeToAll(){
+  EXAM.questions.forEach((qq, qi)=>{
+    const card = document.getElementById("qc-" + qq.n);
+    if(!card) return;
+    if(instantMode && answers[qi] !== null){
+      revealQuestion(qi);
+    } else if(!instantMode){
+      card.classList.remove("locked");
+      card.querySelectorAll(".opt").forEach(b=>{
+        b.classList.remove("correct", "picked");
+        const s = b.querySelector(".opt-sent");
+        if(s) s.querySelectorAll(".mark").forEach(m=>m.remove());
+        b.classList.toggle("sel", answers[qi] === parseInt(b.dataset.i, 10));
+      });
+      const expDiv = card.querySelector(".qexp");
+      if(expDiv) expDiv.style.display = "none";
+    } else {
+      // 练习模式但未作答：确保无残留状态
+      card.classList.remove("locked");
+    }
+  });
 }
 
 /* ============================== 保存 / 续答 ============================== */
@@ -1713,7 +1791,7 @@ function saveProgress(force){
   const now = Date.now();
   if(!force && now - lastSave < 10000) return;
   lastSave = now;
-  store.set(KEY_P, {answers, elapsed, examMode, savedAt: now});
+  store.set(KEY_P, {answers, elapsed, examMode, instantMode, savedAt: now});
 }
 function loadProgress(){
   const p = store.get(KEY_P);
@@ -1990,8 +2068,7 @@ function resetExam(retry){
   elapsed = 0;
   currentAttemptId = null;
   store.del(KEY_P);
-  // 清除所有选中状态
-  document.querySelectorAll(".opt.sel").forEach(b=>b.classList.remove("sel"));
+  renderExam();          // 重建题卡，清除全部判分/选中痕迹
   updateNav();
   updateTimer();
   $("#viewResult").classList.add("hidden");
@@ -2016,6 +2093,12 @@ $("#examModeChk").addEventListener("change", (ev)=>{
   updateTimer();
   saveProgress(true);
 });
+$("#instantChk").addEventListener("change", (ev)=>{
+  instantMode = ev.target.checked;
+  applyModeToAll();
+  updateNav();
+  saveProgress(true);
+});
 window.addEventListener("beforeunload", ()=> saveProgress(true));
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "hidden") saveProgress(true); });
 
@@ -2026,14 +2109,10 @@ if(saved){
   answers = saved.answers.slice();
   elapsed = saved.elapsed || 0;
   examMode = !!saved.examMode;
+  instantMode = saved.instantMode !== false;   // 旧进度默认按练习模式揭示
   $("#examModeChk").checked = examMode;
-  // 恢复选中状态
-  answers.forEach((a, qi)=>{
-    if(a === null) return;
-    document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(b=>{
-      b.classList.toggle("sel", parseInt(b.dataset.i,10) === a);
-    });
-  });
+  $("#instantChk").checked = instantMode;
+  applyModeToAll();
   showResumeBanner(saved);
 }
 updateNav();
@@ -2042,10 +2121,12 @@ tickTimer = setInterval(tick, 1000);
 
 /* 调试句柄：供自动化冒烟测试使用（不影响正常使用） */
 window.__exam = {
-  selectAnswer, submit, grade, resetExam, showResult, showHistory, exportHistory,
+  selectAnswer, submit, grade, resetExam, showResult, showHistory, exportHistory, revealQuestion,
   get answers(){ return answers; },
   get finished(){ return finished; },
-  get elapsed(){ return elapsed; }
+  get elapsed(){ return elapsed; },
+  get instantMode(){ return instantMode; },
+  set instantMode(v){ instantMode = v; }
 };
 </script>
 </body>
