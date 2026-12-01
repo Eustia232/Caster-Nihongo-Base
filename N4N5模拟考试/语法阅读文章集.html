@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>语法阅读文章集｜N4・N5（译文点击展开）</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#2b2f36; --muted:#6b7280;
+    --line:#e5e7eb; --accent:#7c3aed; --accent-soft:#f5f3ff;
+    --ok:#16a34a; --ok-bg:#dcfce7;
+    --warn:#b45309; --warn-bg:#fef3c7;
+    --n5:#1565c0; --n5-bg:#e3f2fd; --n4:#2e7d32; --n4-bg:#e8f5e9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP","Noto Sans SC","Microsoft YaHei",sans-serif;
+    line-height:1.9;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:20px 14px 90px;}
+  header.top{
+    background:linear-gradient(135deg,#065f46,#059669 60%,#10b981);
+    color:#fff; border-radius:16px; padding:24px 26px 20px; margin-bottom:16px;
+  }
+  header.top h1{margin:0 0 8px; font-size:24px;}
+  header.top p{margin:3px 0; opacity:.92; font-size:14px;}
+  .jp{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;}
+  section.card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin:16px 0; box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  h2.sect{font-size:19px; margin:30px 0 4px; padding-bottom:8px; border-bottom:2px solid var(--line);}
+  h2.sect .num{display:inline-block; background:var(--accent); color:#fff; border-radius:8px;
+    font-size:13.5px; padding:1px 10px; margin-right:10px; vertical-align:2px;}
+  article.pass{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px 20px; margin:16px 0; box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .phead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;}
+  .pno{display:inline-block; background:var(--accent-soft); color:var(--accent);
+    border-radius:8px; padding:0 10px; font-weight:700; font-size:13.5px;}
+  .badge{display:inline-block; border-radius:6px; padding:0 8px; font-size:12px; font-weight:700;}
+  .bN5{color:var(--n5); background:var(--n5-bg);}
+  .bN4{color:var(--n4); background:var(--n4-bg);}
+  .ptitle{font-size:17px; font-weight:700;}
+  .tags{margin:4px 0 8px; font-size:12.5px;}
+  .tags a{display:inline-block; border-radius:999px; padding:1px 10px; margin:2px 4px 2px 0;
+    background:#ede9fe; color:#5b21b6; font-weight:600; text-decoration:none;}
+  .tags a:hover{background:var(--accent); color:#fff;}
+  .passage{background:#f8fafc; border:1px solid var(--line); border-radius:10px;
+    padding:14px 18px; font-size:16.5px; margin:8px 0;}
+  .passage b{color:#b45309; font-weight:700;}
+  details.trans{margin-top:10px;}
+  details.trans summary{
+    cursor:pointer; list-style:none; display:inline-block;
+    background:var(--accent); color:#fff; border-radius:10px;
+    padding:6px 18px; font-size:14px; font-weight:700; user-select:none;
+  }
+  details.trans summary::-webkit-details-marker{display:none;}
+  details.trans summary::before{content:"▽ ";}
+  details.trans[open] summary{background:#6d28d9;}
+  details.trans[open] summary::before{content:"△ ";}
+  .trans-body{
+    margin-top:10px; border-left:4px solid var(--accent); background:var(--accent-soft);
+    border-radius:0 10px 10px 0; padding:12px 16px; font-size:14.5px;
+  }
+  .pts{margin-top:10px; font-size:13px; color:var(--muted);}
+  table{border-collapse:collapse; width:100%; margin:10px 0 14px; font-size:13.5px;}
+  th,td{border:1px solid var(--line); padding:5px 10px; text-align:left; vertical-align:top;}
+  th{background:#f3f4f6; font-weight:600; white-space:nowrap;}
+  td.jp{font-size:14px;}
+  .toc{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:6px; font-size:13.5px;}
+  .toc a{color:var(--accent); text-decoration:none;}
+  .toc a:hover{text-decoration:underline;}
+  .muted{color:var(--muted); font-size:13px;}
+  footer.foot{margin-top:30px; text-align:center; color:var(--muted); font-size:12.5px;}
+  @media (max-width:560px){
+    header.top{padding:18px 16px;}
+    article.pass{padding:14px;}
+    .passage{font-size:15.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>语法阅读文章集（14 篇）</h1>
+    <p>基于《N4N5语法专讲.html》的全部语法点写成。文章里的<b class="jp" style="color:#fde68a;">棕色加粗</b>＝本文考查的语法点，标签可点击跳到专讲对应章节。</p>
+    <p>用法：先直接读日文——<b>能顺畅看懂＝该语法已掌握</b>；卡住的地方再点「查看译文」对照，回到专讲补那一节。不需要做题。</p>
+  </header>
+
+  <!-- ================= 目录 ================= -->
+  <section class="card">
+    <h2 style="margin-top:0;">文章目录</h2>
+    <div class="toc">
+      <a href="#p1">1. 山田さんの一日【てから・ながら・までに】</a>
+      <a href="#p2">2. 週末の計画【つもり・予定・たり〜たり】</a>
+      <a href="#p3">3. 写真の趣味【可能形・やすい・すぎる】</a>
+      <a href="#p4">4. 風邪を引いた【なければ・なくてもいい・たほうがいい】</a>
+      <a href="#p5">5. 温泉旅行【たことがある・たら・授受】</a>
+      <a href="#p6">6. 会社員の生活【受身・までに・てくれる】</a>
+      <a href="#p7">7. 雨の日の出かけ方【そうだ・たら・ても】</a>
+      <a href="#p8">8. 単語の覚え方【ように・ようにする・ようになる】</a>
+      <a href="#p9">9. 兄の引っ越し【授受・使役】</a>
+      <a href="#p10">10. おばあさんの家【間接受害・そうだ（伝聞）】</a>
+      <a href="#p11">11. 北海道の計画【より・のほうが・ができます】</a>
+      <a href="#p12">12. 動物園で【聞こえる・てしまう】</a>
+      <a href="#p13">13. 試験前の勉強【だけ・しか・たら】</a>
+      <a href="#p14">14. ひとりで暮らす【てもいい・てはいけない・ておく】</a>
+    </div>
+  </section>
+
+  <!-- ================= 文章 ================= -->
+  <h2 class="sect"><span class="num">本文</span>阅读文章（日文 → 自测 → 点开译文）</h2>
+
+  <article class="pass" id="p1">
+    <div class="phead"><span class="pno">1</span><span class="ptitle jp">山田さんの一日</span><span class="badge bN5">N5</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#b1">§11 てから</a><a href="N4N5语法专讲.html#b2">§12 ながら</a><a href="N4N5语法专讲.html#a6">§6 まで・までに</a><a href="N4N5语法专讲.html#b7">§17 なければなりません</a><a href="N4N5语法专讲.html#b19">§29 から（理由）</a>
+    </div>
+    <div class="passage jp">山田さんは毎朝六時に起きます。起きて<b>から</b>、コーヒーを飲み<b>ながら</b>ニュースを見ます。七時半に家を出て、バス<b>で</b>会社<b>へ</b>行きます。会社は九時から五時<b>まで</b>です。帰りにスーパーで野菜を買って、家に帰っ<b>てから</b>晩ご飯を作ります。夜は十二時<b>までに</b>寝<b>なければなりません</b>。明日も早い<b>から</b>です。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">山田每天早上六点起床。起床之后，一边喝咖啡一边看新闻。七点半出门，坐公交车去公司。公司从九点上到五点。回去的路上在超市买了菜，到家之后再做晚饭。晚上必须在十二点<b>之前</b>睡觉——因为明天也要早起。</div>
+      <div class="pts">自检点：「起きてから」「飲みながら」两个动作的主语都是山田；「まで」是上到五点（持续），「までに」是十二点前睡着（期限）。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p2">
+    <div class="phead"><span class="pno">2</span><span class="ptitle jp">週末の計画</span><span class="badge bN5">N5</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#b20">§30 つもり・予定</a><a href="N4N5语法专讲.html#b11">§21 たり〜たり</a><a href="N4N5语法专讲.html#a5">§5 と（共同・引用）</a><a href="N4N5语法专讲.html#a9">§9 も</a>
+    </div>
+    <div class="passage jp">今週の土曜日は暇です。朝は部屋を掃除し<b>たり</b>洗濯し<b>たり</b>する<b>つもり</b>です。午後は友達<b>と</b>映画を見る<b>予定</b>です。友達は「最近いい映画が多い」と言っていました。夜は喫茶店でゆっくりお茶を飲みます。日曜日は何もしない<b>つもり</b>です。母<b>も</b>「ゆっくり休んで」と言いました。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">这周六有空。打算上午打扫打扫房间、洗洗衣服（之类）。下午计划和朋友看电影。朋友说"最近好电影很多"。晚上在咖啡馆慢慢喝杯茶。周日打算什么都不做。妈妈也说"好好休息"。</div>
+      <div class="pts">自检点：たり〜たり 后面必须有个总括动词「するつもり」；「と」在这里是"和朋友一起"；つもり＝主观打算，予定＝日程安排。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p3">
+    <div class="phead"><span class="pno">3</span><span class="ptitle jp">写真の趣味</span><span class="badge bN4">N4</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#b12">§22 可能形</a><a href="N4N5语法专讲.html#b18">§28 やすい・そうだ・すぎる</a><a href="N4N5语法专讲.html#a1">§1 を（撮る）</a>
+    </div>
+    <div class="passage jp">私は写真を<b>撮る</b>のが好きです。学校の近くの公園は、桜の写真が<b>撮りやすい</b>です。去年の春、たくさん撮りました。最近はスマホで撮り<b>すぎて</b>、バッテリーがすぐなくなります。明日は天気が<b>よさそう</b>だから、また撮りに<b>行けます</b>。楽しみです。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">我喜欢拍照。学校附近的公园很适合拍樱花（樱花的照片好拍）。去年春天拍了很多。最近用手机拍得太多，电池很快就没了。明天天气看起来不错，还能再去拍。好期待。</div>
+      <div class="pts">自检点：「撮る」是拍照（不是取る）；「撮りやすい」＝好拍；「よさそう」是 いい 的特殊变化；「行けます」是行く的可能形。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p4">
+    <div class="phead"><span class="pno">4</span><span class="ptitle jp">風邪を引いた</span><span class="badge bN4">N4</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#b7">§17 なければなりません</a><a href="N4N5语法专讲.html#b8">§18 なくてもいい</a><a href="N4N5语法专讲.html#b9">§19 たほうがいい</a><a href="N4N5语法专讲.html#b14">§24 たら</a><a href="N4N5语法专讲.html#a1">§1 風邪を引く</a>
+    </div>
+    <div class="passage jp">昨夜、風邪<b>を</b>引い<b>てしまいました</b>。今朝、熱が三十八度もあります。今日は会社を休ま<b>なければなりません</b>。薬を飲んで、たくさん水を飲んだ<b>ほうがいい</b>です。お風呂には入らない<b>ほうがいい</b>です。午後になっ<b>たら</b>、少し良くなると<b>思います</b>。「明日は出勤しなく<b>てもいい</b>ですか」と部長に聞い<b>てみます</b>。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">昨晚感冒了。今天早上烧到三十八度。今天必须跟公司请假。最好吃上药、多喝水。泡澡最好别泡了。我想到了下午会好一点。我会问问部长："明天可以不来上班吗？"</div>
+      <div class="pts">自检点：てしまう＝遗憾；休ま＋なければ（あ段）；たほうがいい＝最好做、ないほうがいい＝最好别做；「〜てもいいですか」是许可问句；「聞いてみます」＝试着问问（てみる）。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p5">
+    <div class="phead"><span class="pno">5</span><span class="ptitle jp">温泉旅行</span><span class="badge bN4">N4</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#b10">§20 たことがある</a><a href="N4N5语法专讲.html#b14">§24 たら</a><a href="N4N5语法专讲.html#b17">§27 授受（あげる・もらう）</a><a href="N4N5语法专讲.html#b2">§12 ながら</a>
+    </div>
+    <div class="passage jp">私は去年、初めて温泉に行っ<b>たことがあります</b>。友達は「安いホテルを予約し<b>てあげます</b>」と言って、予約し<b>てもらいました</b>。温泉に着い<b>たら</b>、雪が降っていました。外のお風呂に<b>入りながら</b>、山を見ました。寒くなかっ<b>たら</b>、もう一度入<b>れます</b>。今度は家族を連れて行く<b>つもり</b>です。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">我去年第一次去了温泉。朋友说"我来帮你订便宜的酒店"，于是帮我订好了。一到温泉，就下起了雪。一边泡着露天温泉，一边看山。如果不太冷的话，还能再泡一次。下次打算带家人一起来。</div>
+      <div class="pts">自检点：「予約してあげます」＝我为你做（朋友主动帮忙的方向）；「てもらいました」＝我得到了帮忙；「入れる」是入る的可能形。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p6">
+    <div class="phead"><span class="pno">6</span><span class="ptitle jp">会社員の生活</span><span class="badge bN4">N4</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#b15">§25 受身</a><a href="N4N5语法专讲.html#a6">§6 までに</a><a href="N4N5语法专讲.html#b17">§27 てくれる・てもらう</a><a href="N4N5语法专讲.html#b20">§30 予定</a>
+    </div>
+    <div class="passage jp">田中さんは会社員です。毎日、八時半<b>までに</b>会社に着か<b>なければなりません</b>。先週、部長に「報告書を早く出してください」と言<b>われました</b>。金曜日までに出す<b>予定</b>です。時々残業して、遅くなります。遅く帰る日は、晩ご飯を作っ<b>てもらいます</b>。妻が作っ<b>てくれる</b><b>から</b>です。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">田中是公司职员。每天必须在八点半之前到公司。上周被部长说"报告书请早点交"。计划周五之前交。有时加班到很晚。回家晚的日子，晚饭由妻子做——因为妻子会给我做好。</div>
+      <div class="pts">自检点：「言われました」＝被说（言う→言われる）；「てもらう」主语是我（我得到做饭）；「てくれる」主语是妻子（她为我做）。方向感是授受的核心。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p7">
+    <div class="phead"><span class="pno">7</span><span class="ptitle jp">雨の日の出かけ方</span><span class="badge bN4">N4</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#b18">§28 そうだ（様態）</a><a href="N4N5语法专讲.html#b14">§24 たら</a><a href="N4N5语法专讲.html#b6">§16 ても（逆接）</a><a href="N4N5语法专讲.html#b18">§28 やすい</a>
+    </div>
+    <div class="passage jp">今朝から空が暗いです。午後は雨が<b>降りそう</b>です。雨が<b>降ったら</b>、傘を持って行かなければなりません。少し高いレストランですが、この店のパスタはおいしいと友達が言っていました<b>から</b>、行ってみます。雨<b>でも</b>行きます。店の中は静かで、音楽が<b>聞こえやすい</b>です。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">今天早上开始天就阴沉沉的。下午可能要下雨。如果下雨，就必须带伞。这家餐厅虽然有点贵，但朋友说它家的意面很好吃，所以去试试。就算下雨也去。店里很安静，音乐听得清清楚楚。</div>
+      <div class="pts">自检点：「降りそう」＝眼看要下（眼睛看到的苗头）；「雨でも」＝就算是雨（でも逆接）；「聞こえやすい」＝容易听到。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p8">
+    <div class="phead"><span class="pno">8</span><span class="ptitle jp">単語の覚え方</span><span class="badge bN4">N4</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#b13">§23 ように・ようにする・ようになる</a><a href="N4N5语法专讲.html#b18">§28 すぎる</a><a href="N4N5语法专讲.html#b12">§22 可能形（起きられない）</a>
+    </div>
+    <div class="passage jp">私は新しい単語を覚えるのがにがてです。<b>忘れないように</b>、単語帳を持ち歩く<b>ようにしています</b>。寝る前に、十個ずつ読む<b>ようにしました</b>。少しずつ話せる<b>ようになりました</b>。でも、夜遅くまで勉強し<b>すぎると</b>、次の日、起き<b>られません</b>。早く寝る<b>ようにします</b>。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">我不擅长记新单词。为了不忘，我坚持随身带着单词本。决定睡前每天读十个。渐渐地变得能（用日语）说了。但是，要是学到太晚，第二天就起不来。我要早点睡。</div>
+      <div class="pts">自检点：ように 的前面是「ない形／可能形」这类非意志形态；「ようにしています」＝一直努力保持；「起きられません」是起きる的可能形否定。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p9">
+    <div class="phead"><span class="pno">9</span><span class="ptitle jp">兄の引っ越し</span><span class="badge bN4">N4</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#b17">§27 授受</a><a href="N4N5语法专讲.html#b16">§26 使役</a><a href="N4N5语法专讲.html#a9">§9 も</a><a href="N4N5语法专讲.html#b20">§30 つもり</a>
+    </div>
+    <div class="passage jp">来月、兄が引っ越しをします。私<b>も</b>手伝いに行く<b>予定</b>です。兄は「重い荷物は動かさないでください」と言いました。父は兄<b>に</b>新しい家具<b>を</b>選ば<b>せました</b>。私は「重いものは私が持っ<b>てあげます</b>」と言いました。引っ越しの後、新しい家でみんなでご飯を食べる<b>つもり</b>です。楽しみです。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">下个月哥哥要搬家。我也计划去帮忙。哥哥说"重的行李请不要搬"。爸爸让哥哥自己挑新家具。我说"重的东西我来帮你拿"。搬家之后，打算在新家大家一起吃顿饭。好期待。</div>
+      <div class="pts">自检点：「選ばせました」＝爸爸让哥哥选（使役，被迫做事的人用に）；「持ってあげます」＝我为他做；「動かさないでください」＝ない形＋でください。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p10">
+    <div class="phead"><span class="pno">10</span><span class="ptitle jp">おばあさんの家</span><span class="badge bN4">N4</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#b15">§25 间接受害の受身</a><a href="N4N5语法专讲.html#b5">§15 てしまう</a><a href="N4N5语法专讲.html#b17">§27 てくれる</a><a href="N4N5语法专讲.html#b18">§28 そうだ（伝聞）</a>
+    </div>
+    <div class="passage jp">夏休みに、田舎のおばあさんの家に行きました。帰りに雨<b>に</b>降<b>られ</b>て、ぬれ<b>てしまいました</b>。おばあさんは「濡れた服を早く着替えて」と言っ<b>て</b>、上着を貸し<b>てくれました</b>。夜は「明日はいい天気<b>だそうです</b>よ」と教えてくれました。朝起きたら、本当にいい天気でした。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">暑假去了乡下的奶奶家。回来的路上被雨淋了，衣服全湿透了。奶奶说"湿衣服快点换"，把外套借给了我。晚上她告诉我"听说明天是好天气哦"。早上起来，果然是个大晴天。</div>
+      <div class="pts">自检点：「雨に降られる」＝被雨淋（间接受害）；「貸してくれました」＝奶奶借给我（方向朝我）；「だそうです」＝传闻（简体＋そうだ）。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p11">
+    <div class="phead"><span class="pno">11</span><span class="ptitle jp">北海道の計画</span><span class="badge bN4">N4</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#a8">§8 より・のほうが</a><a href="N4N5语法专讲.html#b12">§22 可能形（撮れる）</a><a href="N4N5语法专讲.html#b7">§17 なければなりません</a><a href="N4N5语法专讲.html#b20">§30 つもり</a>
+    </div>
+    <div class="passage jp">三月に北海道へ行く計画があります。飛行機と新幹線と、どちらがいいですか。飛行機は新幹線<b>より</b>速いですが、新幹線<b>のほうが</b>安いです。二月<b>までに</b>切符を買わ<b>なければなりません</b>。雪の写真も<b>撮れます</b><b>から</b>、カメラを持って行きます。温泉に泊まる<b>つもり</b>です。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">三月计划去北海道。飞机和新干线，选哪个好呢？飞机比新干线快，但新干线更便宜。必须在二月之前把票买好。雪景的照片也能拍，所以带上相机。打算住温泉旅馆。</div>
+      <div class="pts">自检点：「より」是基准（飞机比新干线快）；「のほうが」是更强调的"哪边更好"；「撮れます」是撮る的可能形。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p12">
+    <div class="phead"><span class="pno">12</span><span class="ptitle jp">動物園で</span><span class="badge bN5">N5</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#a4">§4・§2 聞こえる・見たい</a><a href="N4N5语法专讲.html#b5">§15 てしまう</a><a href="N4N5语法专讲.html#a9">§9 飼っていない</a><a href="N4N5语法专讲.html#a1">§1 を（連れて行く）</a>
+    </div>
+    <div class="passage jp">日曜日、妹<b>を</b>動物園<b>へ</b>連れて行きました。妹は動物が大好きです。遠く<b>から</b>、ライオンの声が<b>聞こえます</b>。妹は「ペンギンが見たい」と言って、走って行きました。動物園では犬や猫を<b>飼っていません</b>。ペンギンの写真をたくさん撮りました。帰りの電車の中で、妹は眠っ<b>てしまいました</b>。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">星期天带妹妹去了动物园。妹妹特别喜欢动物。从很远的地方就能听到狮子的叫声。妹妹说"想看企鹅"，就跑着过去了。动物园里不养狗和猫。拍了很多企鹅的照片。回去的电车上，妹妹睡着了。</div>
+      <div class="pts">自检点：「連れて行く」带人去（人做宾语用を）；「聞こえます」自然听见（§4 非意志）；「飼っていません」＝没有养；「〜が見たい」愿望对象用が。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p13">
+    <div class="phead"><span class="pno">13</span><span class="ptitle jp">試験前の勉強</span><span class="badge bN4">N4</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#a9">§9 だけ・しか</a><a href="N4N5语法专讲.html#b7">§17 なければなりません</a><a href="N4N5语法专讲.html#b9">§19 たほうがいい</a><a href="N4N5语法专讲.html#b14">§24 たら</a><a href="N4N5语法专讲.html#b11">§21 たり〜たり</a>
+    </div>
+    <div class="passage jp">来週、日本語の試験があります。今週は遊ん<b>だり</b>映画を見<b>たり</b>して、あまり勉強しませんでした<b>から</b>、今から勉強しな<b>ければなりません</b>。教科書は一冊<b>しか</b>ありません<b>から</b>、それを読みます。夜は十二時<b>までに</b>寝た<b>ほうがいい</b>ですが、今週はむりです。試験が終わっ<b>たら</b>、ゆっくり休みたいです。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">下周有日语考试。这周又是玩又是看电影，几乎没学习，所以现在必须开始学。教科书只有一本，就读它。晚上最好十二点前睡，但这周大概做不到。等考试结束，想好好休息一下。</div>
+      <div class="pts">自检点：「遊んだり〜たり」列举＋后半句有总括；「しか」必须配否定「ありません」；「終わったら」＝一结束就…（たら的先后用法）。</div>
+    </details>
+  </article>
+
+  <article class="pass" id="p14">
+    <div class="phead"><span class="pno">14</span><span class="ptitle jp">ひとりで暮らす</span><span class="badge bN4">N4</span></div>
+    <div class="tags">
+      <a href="N4N5语法专讲.html#b3">§13 てもいい・てはいけません</a><a href="N4N5语法专讲.html#b4">§14 ておく</a><a href="N4N5语法专讲.html#b20">§30 予定</a><a href="N4N5语法专讲.html#b14">§24 たら</a>
+    </div>
+    <div class="passage jp">母は明日、旅行に行きます。出かける前に、母が言いました。「晩ご飯は自分で作っ<b>てもいい</b>ですが、ガスを使っ<b>たら</b>、必ず消してくださいね。<b>忘れてはいけません</b>よ。」私は「分かりました。野菜も洗っ<b>ておきます</b>」と言いました。母は「いい子ね」と笑いました。ひとりの晩ご飯は、カレーにする<b>予定</b>です。</div>
+    <details class="trans"><summary>查看译文</summary>
+      <div class="trans-body">妈妈明天要去旅行。出门前妈妈说："晚饭可以自己做，但用了燃气的话一定要关掉哦。千万不能忘。"我说"知道了。蔬菜我也会先洗好"。妈妈笑着说"真乖"。一个人的晚饭，决定就吃咖喱了。</div>
+      <div class="pts">自检点：「作ってもいい」＝许可；「忘れてはいけません」＝禁止；「洗っておきます」＝提前洗好；「たら」＝一旦用了就…。</div>
+    </details>
+  </article>
+
+  <!-- ================= 覆盖对照 ================= -->
+  <h2 class="sect"><span class="num">附</span>语法点 ↔ 文章覆盖对照</h2>
+  <section class="card">
+    <p>《语法专讲》里的语法点都能在下面的文章里读到（括号内为文章编号）：</p>
+    <table>
+      <tr><th>语法点</th><th>出现文章</th></tr>
+      <tr><td class="jp">てから・前に（§11）</td><td>1</td></tr>
+      <tr><td class="jp">ながら（§12）</td><td>1・5</td></tr>
+      <tr><td class="jp">てもいい・てはいけない・ないでください（§13）</td><td>4・9・14</td></tr>
+      <tr><td class="jp">ておく（§14）</td><td>14</td></tr>
+      <tr><td class="jp">てしまう（§15）</td><td>10・12</td></tr>
+      <tr><td class="jp">てみる・ていく・てくる・ても（§16）</td><td>7（ても）・7（行ってみます）</td></tr>
+      <tr><td class="jp">なければなりません（§17）</td><td>1・4・6・7・11・13</td></tr>
+      <tr><td class="jp">なくてもいい（§18）</td><td>4</td></tr>
+      <tr><td class="jp">たほうがいい・ないほうがいい（§19）</td><td>4・13</td></tr>
+      <tr><td class="jp">たことがある（§20）</td><td>5</td></tr>
+      <tr><td class="jp">たり〜たり（§21）</td><td>2・13</td></tr>
+      <tr><td class="jp">できます・可能形（§22）</td><td>3・5・8・11</td></tr>
+      <tr><td class="jp">ように・ようにする・ようになる（§23）</td><td>8</td></tr>
+      <tr><td class="jp">たら（§24）</td><td>4・5・7・13・14</td></tr>
+      <tr><td class="jp">受身（§25）</td><td>6・10</td></tr>
+      <tr><td class="jp">使役（§26）</td><td>9</td></tr>
+      <tr><td class="jp">授受 あげる・くれる・もらう（§27）</td><td>5・6・9・10</td></tr>
+      <tr><td class="jp">そうだ・すぎる・やすい（§28）</td><td>3・7・8・10</td></tr>
+      <tr><td class="jp">から・ので（理由）（§29）</td><td>1・6・7・13</td></tr>
+      <tr><td class="jp">つもり・予定（§30）</td><td>2・5・9・11・14</td></tr>
+      <tr><td class="jp">助词 を・に・で・が・と・から・まで・までに・へ・より・も・だけ/しか（§1〜§9）</td><td>全部文章（散布出现）</td></tr>
+    </table>
+    <p class="muted">建议读法：第一遍只读日文；读不懂的句子先自己定位语法点（看加粗），再点译文对照；全部顺畅读完的篇目可以隔几天重读一遍。有卡壳就回《N4N5语法专讲.html》对应章节补课。</p>
+  </section>
+
+  <footer class="foot">
+    语法阅读文章集 14 篇 ・ N5〜N4 ・ 生成日期 2026-12-01<br>
+    配套：N4N5语法专讲.html（查语法）・ N4N5模拟考试/index.html（自测）・ 错题详解-2026-12-01.html
+  </footer>
+</div>
+</body>
+</html>
