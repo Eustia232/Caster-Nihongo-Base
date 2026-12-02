@@ -6011,18 +6011,6 @@
     "archived_at": null,
     "archived_reason": null
   },
-  "671": {
-    "stability": 3.348709732599786,
-    "difficulty": 5.200020369516838,
-    "due": "2026-12-04T03:05:59.413613Z",
-    "last_review": "2026-12-02T03:05:59.413613Z",
-    "step": null,
-    "state": 2,
-    "consecutive_successes": 1,
-    "archived": false,
-    "archived_at": null,
-    "archived_reason": null
-  },
   "677": {
     "stability": 8.2956,
     "difficulty": 1.0,
