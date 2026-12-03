@@ -3778,3 +3778,228 @@
   pos:
   - 名词
   category: null
+- id: 682
+  kanji: 楽しみ
+  kana: たのしみ3,4
+  meaning: 期待；乐趣
+  pos:
+  - 形容动词
+  - 名词
+  category: null
+- id: 684
+  kanji: 全て
+  kana: すべて1
+  meaning: 全部；一切
+  pos:
+  - 名词
+  category: null
+- id: 685
+  kanji: 投げ捨てる
+  kana: なげすてる0,4
+  meaning: 扔掉；抛弃
+  pos:
+  - 他动词
+  category: null
+- id: 686
+  kanji: 楽
+  kana: らく(名;形動)2,(名)1
+  meaning: 轻松；舒服
+  pos:
+  - 形容动词
+  category: null
+- id: 687
+  kanji: 胸
+  kana: むね2
+  meaning: 胸；心口
+  pos:
+  - 名词
+  category: null
+- id: 688
+  kanji: 痛い
+  kana: いたい2
+  meaning: 疼的；痛的
+  pos:
+  - 形容词
+  category: null
+- id: 689
+  kanji: 忘れる
+  kana: わすれる0
+  meaning: 忘记
+  pos:
+  - 他动词
+  category: null
+- id: 690
+  kanji: 泣く
+  kana: なく0
+  meaning: 哭
+  pos:
+  - 自动词
+  category: null
+- id: 691
+  kanji: 近づく
+  kana: ちかづく3,0
+  meaning: 靠近；接近
+  pos:
+  - 自动词
+  category: null
+- id: 692
+  kanji: 心臓
+  kana: しんぞう0
+  meaning: 心脏
+  pos:
+  - 名词
+  category: null
+- id: 693
+  kanji: 酷い
+  kana: ひどい2
+  meaning: 过分的；残酷的
+  pos:
+  - 形容词
+  category: null
+- id: 694
+  kanji: ''
+  kana: いっそ0
+  meaning: 干脆；索性
+  pos:
+  - 副词
+  category: null
+- id: 695
+  kanji: 体
+  kana: からだ0
+  meaning: 身体
+  pos:
+  - 名词
+  category: null
+- id: 696
+  kanji: 壊す
+  kana: こわす2
+  meaning: 弄坏；破坏
+  pos:
+  - 他动词
+  category: null
+- id: 697
+  kanji: 引き裂く
+  kana: ひきさく3
+  meaning: 撕开；撕裂
+  pos:
+  - 他动词
+  category: null
+- id: 698
+  kanji: 叫ぶ
+  kana: さけぶ2
+  meaning: 呼喊；嘶喊
+  pos:
+  - 自动词
+  category: null
+- id: 699
+  kanji: 藻掻く
+  kana: もがく2
+  meaning: 挣扎
+  pos:
+  - 自动词
+  category: null
+- id: 700
+  kanji: 瞼
+  kana: まぶた1
+  meaning: 眼皮；眼睑
+  pos:
+  - 名词
+  category: null
+- id: 701
+  kanji: 腫らす
+  kana: はらす0
+  meaning: 使…肿
+  pos:
+  - 他动词
+  category: null
+- id: 702
+  kanji: 抱きしめる
+  kana: だきしめる4
+  meaning: 紧紧抱住
+  pos:
+  - 他动词
+  category: null
+- id: 703
+  kanji: 離す
+  kana: はなす2
+  meaning: 松开；分开
+  pos:
+  - 他动词
+  category: null
+- id: 704
+  kanji: 願い
+  kana: ねがい2
+  meaning: 愿望
+  pos:
+  - 名词
+  category: null
+- id: 705
+  kanji: 存在
+  kana: そんざい0
+  meaning: 存在
+  pos:
+  - 名词サ变
+  category: null
+- id: 706
+  kanji: ''
+  kana: せめて1
+  meaning: 至少
+  pos:
+  - 副词
+  category: null
+- id: 707
+  kanji: 愛する
+  kana: あいする3
+  meaning: 爱
+  pos:
+  - 名词サ变
+  category: null
+- id: 708
+  kanji: 優しい
+  kana: やさしい0,3
+  meaning: 温柔的
+  pos:
+  - 形容词
+  category: null
+- id: 709
+  kanji: 理解
+  kana: りかい1
+  meaning: 理解
+  pos:
+  - 名词サ变
+  category: null
+- id: 710
+  kanji: 独り
+  kana: ひとり2
+  meaning: 独自；一个人
+  pos:
+  - 名词
+  category: null
+- id: 711
+  kanji: 微笑む
+  kana: ほほえむ3
+  meaning: 微笑
+  pos:
+  - 自动词
+  category: null
+- id: 712
+  kanji: 見つける
+  kana: みつける0
+  meaning: 找到；发现
+  pos:
+  - 他动词
+  category: null
+- id: 713
+  kanji: ''
+  kana: まだ1
+  meaning: 仍然；还
+  pos:
+  - 副词
+  category: null
+- id: 714
+  kanji: ''
+  kana: もう1,0
+  meaning: 已经；再也
+  pos:
+  - 副词
+  category: null
