@@ -4003,3 +4003,17 @@
   pos:
   - 副词
   category: null
+- id: 715
+  kanji: 傷つける
+  kana: きずつける4
+  meaning: 使…受伤；伤害
+  pos:
+  - 他动词
+  category: null
+- id: 716
+  kanji: 傷つく
+  kana: きずつく3
+  meaning: 受伤；受创伤
+  pos:
+  - 自动词
+  category: null
