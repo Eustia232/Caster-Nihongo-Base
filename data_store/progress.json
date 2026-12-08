@@ -2232,13 +2232,13 @@
     "archived_reason": null
   },
   "262": {
-    "stability": 11.400344181894551,
-    "difficulty": 9.065913255521627,
-    "due": "2026-12-07T09:50:54.212648Z",
-    "last_review": "2026-11-23T09:50:54.212648Z",
+    "stability": 28.518254240015906,
+    "difficulty": 8.739013363256085,
+    "due": "2027-01-09T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 2,
-    "consecutive_successes": 3,
+    "consecutive_successes": 4,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -2532,13 +2532,13 @@
     "archived_reason": null
   },
   "265": {
-    "stability": 39.852590028406,
-    "difficulty": 8.867469388096165,
-    "due": "2026-12-04T09:00:26.240598Z",
-    "last_review": "2026-10-26T09:00:26.240598Z",
+    "stability": 88.02742948222057,
+    "difficulty": 8.474258802821256,
+    "due": "2027-03-11T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 2,
-    "consecutive_successes": 4,
+    "consecutive_successes": 5,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -2748,13 +2748,13 @@
     "archived_reason": null
   },
   "294": {
-    "stability": 44.5129967864871,
-    "difficulty": 6.796552603579344,
-    "due": "2026-12-06T09:48:38.319908Z",
-    "last_review": "2026-10-22T09:48:38.319908Z",
+    "stability": 2.6981514988864634,
+    "difficulty": 8.932276993535664,
+    "due": "2026-12-08T19:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
-    "state": 2,
-    "consecutive_successes": 3,
+    "state": 3,
+    "consecutive_successes": 0,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -4500,25 +4500,25 @@
     "archived_reason": null
   },
   "513": {
-    "stability": 2.332955054559874,
-    "difficulty": 9.724308222460238,
-    "due": "2026-12-05T08:23:51.717511Z",
-    "last_review": "2026-12-03T08:23:51.717511Z",
+    "stability": 6.073244755759912,
+    "difficulty": 9.617413246940119,
+    "due": "2026-12-14T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 2,
-    "consecutive_successes": 1,
+    "consecutive_successes": 2,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
   },
   "507": {
-    "stability": 22.57430986478858,
-    "difficulty": 9.217086404340296,
-    "due": "2026-12-05T10:21:15.349575Z",
-    "last_review": "2026-11-09T10:21:15.349575Z",
+    "stability": 50.64904228557258,
+    "difficulty": 8.940701533741219,
+    "due": "2027-01-31T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 2,
-    "consecutive_successes": 4,
+    "consecutive_successes": 5,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -5580,13 +5580,13 @@
     "archived_reason": null
   },
   "616": {
-    "stability": 1.3829947409910897,
-    "difficulty": 9.545143719310008,
-    "due": "2026-12-08T00:37:44.438943Z",
-    "last_review": "2026-12-07T07:37:44.438943Z",
+    "stability": 2.4470703115201324,
+    "difficulty": 9.37838031590293,
+    "due": "2026-12-10T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
-    "state": 3,
-    "consecutive_successes": 0,
+    "state": 2,
+    "consecutive_successes": 1,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -5604,13 +5604,13 @@
     "archived_reason": null
   },
   "626": {
-    "stability": 10.025756229578777,
-    "difficulty": 6.018776394938751,
-    "due": "2026-12-04T09:50:54.212648Z",
-    "last_review": "2026-11-23T09:50:54.212648Z",
+    "stability": 53.19188640486795,
+    "difficulty": 4.673665360444115,
+    "due": "2027-01-31T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 2,
-    "consecutive_successes": 1,
+    "consecutive_successes": 2,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -5640,13 +5640,13 @@
     "archived_reason": null
   },
   "636": {
-    "stability": 2.033116913406873,
-    "difficulty": 7.875451645700947,
-    "due": "2026-12-08T00:37:44.438943Z",
-    "last_review": "2026-12-07T07:37:44.438943Z",
+    "stability": 3.5073344468794576,
+    "difficulty": 7.1507549589443515,
+    "due": "2026-12-12T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
-    "state": 3,
-    "consecutive_successes": 0,
+    "state": 2,
+    "consecutive_successes": 1,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -5736,13 +5736,13 @@
     "archived_reason": null
   },
   "644": {
-    "stability": 4.995316260942432,
-    "difficulty": 9.586357253918127,
-    "due": "2026-12-07T07:50:30.036729Z",
-    "last_review": "2026-11-30T07:50:30.036729Z",
+    "stability": 11.866010115685889,
+    "difficulty": 9.43336549322637,
+    "due": "2026-12-22T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 2,
-    "consecutive_successes": 3,
+    "consecutive_successes": 4,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -5796,13 +5796,13 @@
     "archived_reason": null
   },
   "643": {
-    "stability": 0.8778611616749328,
-    "difficulty": 9.853412164797893,
-    "due": "2026-12-04T08:23:51.717511Z",
-    "last_review": "2026-12-03T08:23:51.717511Z",
+    "stability": 3.4000727763910006,
+    "difficulty": 9.789657710563306,
+    "due": "2026-12-13T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 2,
-    "consecutive_successes": 1,
+    "consecutive_successes": 2,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -5952,10 +5952,10 @@
     "archived_reason": null
   },
   "657": {
-    "stability": 0.8019088537132018,
-    "difficulty": 9.735698060270755,
-    "due": "2026-12-08T00:37:44.438943Z",
-    "last_review": "2026-12-07T07:37:44.438943Z",
+    "stability": 0.2888758416524209,
+    "difficulty": 9.898354118961025,
+    "due": "2026-12-08T19:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 3,
     "consecutive_successes": 0,
@@ -6036,13 +6036,13 @@
     "archived_reason": null
   },
   "663": {
-    "stability": 0.023647166185189604,
-    "difficulty": 9.85140710095639,
-    "due": "2026-12-05T00:30:39.312686Z",
-    "last_review": "2026-12-04T07:30:39.312686Z",
+    "stability": 0.34405956172118957,
+    "difficulty": 9.786982647821949,
+    "due": "2026-12-09T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
-    "state": 1,
-    "consecutive_successes": 0,
+    "state": 2,
+    "consecutive_successes": 1,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -6072,10 +6072,10 @@
     "archived_reason": null
   },
   "670": {
-    "stability": 0.39762689306021115,
-    "difficulty": 9.456905135089718,
-    "due": "2026-12-08T00:37:44.438943Z",
-    "last_review": "2026-12-07T07:37:44.438943Z",
+    "stability": 0.15000574297018243,
+    "difficulty": 9.80671678024591,
+    "due": "2026-12-08T19:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 3,
     "consecutive_successes": 0,
@@ -6156,13 +6156,13 @@
     "archived_reason": null
   },
   "666": {
-    "stability": 3.348709732599786,
-    "difficulty": 5.200020369516838,
-    "due": "2026-12-05T03:05:59.413613Z",
-    "last_review": "2026-12-02T03:05:59.413613Z",
+    "stability": 24.401193764483992,
+    "difficulty": 3.5813192253569843,
+    "due": "2027-01-01T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 2,
-    "consecutive_successes": 1,
+    "consecutive_successes": 2,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -6240,13 +6240,13 @@
     "archived_reason": null
   },
   "698": {
-    "stability": 0.12028336828244025,
-    "difficulty": 8.806304468856837,
-    "due": "2026-12-08T00:37:44.438943Z",
-    "last_review": "2026-12-07T07:37:44.438943Z",
+    "stability": 0.24993090632984813,
+    "difficulty": 8.39265541785738,
+    "due": "2026-12-09T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
-    "state": 1,
-    "consecutive_successes": 0,
+    "state": 2,
+    "consecutive_successes": 1,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -6324,10 +6324,10 @@
     "archived_reason": null
   },
   "682": {
-    "stability": 0.212,
-    "difficulty": 6.4133,
-    "due": "2026-12-05T00:26:02.901810Z",
-    "last_review": "2026-12-04T07:26:02.901810Z",
+    "stability": 0.12028336828244025,
+    "difficulty": 8.806304468856837,
+    "due": "2026-12-08T19:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 1,
     "consecutive_successes": 0,
@@ -6360,13 +6360,13 @@
     "archived_reason": null
   },
   "700": {
-    "stability": 0.12028336828244025,
-    "difficulty": 8.806304468856837,
-    "due": "2026-12-08T00:37:44.438943Z",
-    "last_review": "2026-12-07T07:37:44.438943Z",
+    "stability": 0.24993090632984813,
+    "difficulty": 8.39265541785738,
+    "due": "2026-12-09T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
-    "state": 1,
-    "consecutive_successes": 0,
+    "state": 2,
+    "consecutive_successes": 1,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -6384,13 +6384,13 @@
     "archived_reason": null
   },
   "697": {
-    "stability": 0.212,
-    "difficulty": 6.4133,
-    "due": "2026-12-05T00:26:02.901810Z",
-    "last_review": "2026-12-04T07:26:02.901810Z",
+    "stability": 4.985957417321158,
+    "difficulty": 5.200020369516838,
+    "due": "2026-12-14T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
-    "state": 1,
-    "consecutive_successes": 0,
+    "state": 2,
+    "consecutive_successes": 1,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -6408,10 +6408,10 @@
     "archived_reason": null
   },
   "699": {
-    "stability": 0.212,
-    "difficulty": 6.4133,
-    "due": "2026-12-05T00:30:39.312686Z",
-    "last_review": "2026-12-04T07:30:39.312686Z",
+    "stability": 0.12028336828244025,
+    "difficulty": 8.806304468856837,
+    "due": "2026-12-08T19:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 1,
     "consecutive_successes": 0,
@@ -6420,10 +6420,10 @@
     "archived_reason": null
   },
   "705": {
-    "stability": 0.212,
-    "difficulty": 6.4133,
-    "due": "2026-12-05T00:30:39.312686Z",
-    "last_review": "2026-12-04T07:30:39.312686Z",
+    "stability": 0.12028336828244025,
+    "difficulty": 8.806304468856837,
+    "due": "2026-12-08T19:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 1,
     "consecutive_successes": 0,
@@ -6456,13 +6456,13 @@
     "archived_reason": null
   },
   "687": {
-    "stability": 0.212,
-    "difficulty": 6.4133,
-    "due": "2026-12-05T00:30:39.312686Z",
-    "last_review": "2026-12-04T07:30:39.312686Z",
+    "stability": 4.985957417321158,
+    "difficulty": 5.200020369516838,
+    "due": "2026-12-15T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
-    "state": 1,
-    "consecutive_successes": 0,
+    "state": 2,
+    "consecutive_successes": 1,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -6504,10 +6504,10 @@
     "archived_reason": null
   },
   "702": {
-    "stability": 0.12028336828244025,
-    "difficulty": 8.806304468856837,
-    "due": "2026-12-08T00:37:44.438943Z",
-    "last_review": "2026-12-07T07:37:44.438943Z",
+    "stability": 0.04909143133373345,
+    "difficulty": 9.592868765339693,
+    "due": "2026-12-08T19:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
     "state": 1,
     "consecutive_successes": 0,
@@ -6528,13 +6528,13 @@
     "archived_reason": null
   },
   "694": {
-    "stability": 0.12028336828244025,
-    "difficulty": 8.806304468856837,
-    "due": "2026-12-08T00:37:44.438943Z",
-    "last_review": "2026-12-07T07:37:44.438943Z",
+    "stability": 0.24993090632984813,
+    "difficulty": 8.39265541785738,
+    "due": "2026-12-09T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
-    "state": 1,
-    "consecutive_successes": 0,
+    "state": 2,
+    "consecutive_successes": 1,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -6552,13 +6552,13 @@
     "archived_reason": null
   },
   "707": {
-    "stability": 0.12028336828244025,
-    "difficulty": 8.806304468856837,
-    "due": "2026-12-08T00:37:44.438943Z",
-    "last_review": "2026-12-07T07:37:44.438943Z",
+    "stability": 0.24993090632984813,
+    "difficulty": 8.39265541785738,
+    "due": "2026-12-09T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
-    "state": 1,
-    "consecutive_successes": 0,
+    "state": 2,
+    "consecutive_successes": 1,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -6576,13 +6576,13 @@
     "archived_reason": null
   },
   "684": {
-    "stability": 0.12028336828244025,
-    "difficulty": 8.806304468856837,
-    "due": "2026-12-08T00:37:44.438943Z",
-    "last_review": "2026-12-07T07:37:44.438943Z",
+    "stability": 0.24993090632984813,
+    "difficulty": 8.39265541785738,
+    "due": "2026-12-09T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
-    "state": 1,
-    "consecutive_successes": 0,
+    "state": 2,
+    "consecutive_successes": 1,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
@@ -6600,13 +6600,37 @@
     "archived_reason": null
   },
   "691": {
-    "stability": 0.212,
-    "difficulty": 6.4133,
-    "due": "2026-12-05T00:30:39.312686Z",
-    "last_review": "2026-12-04T07:30:39.312686Z",
+    "stability": 4.985957417321158,
+    "difficulty": 5.200020369516838,
+    "due": "2026-12-15T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
     "step": null,
-    "state": 1,
-    "consecutive_successes": 0,
+    "state": 2,
+    "consecutive_successes": 1,
+    "archived": false,
+    "archived_at": null,
+    "archived_reason": null
+  },
+  "715": {
+    "stability": 8.2956,
+    "difficulty": 1.0,
+    "due": "2026-12-15T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
+    "step": null,
+    "state": 2,
+    "consecutive_successes": 1,
+    "archived": false,
+    "archived_at": null,
+    "archived_reason": null
+  },
+  "716": {
+    "stability": 8.2956,
+    "difficulty": 1.0,
+    "due": "2026-12-19T02:31:27.377583Z",
+    "last_review": "2026-12-08T02:31:27.377583Z",
+    "step": null,
+    "state": 2,
+    "consecutive_successes": 1,
     "archived": false,
     "archived_at": null,
     "archived_reason": null
