@@ -4017,3 +4017,143 @@
   pos:
   - 自动词
   category: null
+- id: 717
+  kanji: 疲れる
+  kana: つかれる3
+  meaning: 疲劳；累
+  pos:
+  - 自动词
+  category: null
+- id: 718
+  kanji: 集める
+  kana: あつめる3
+  meaning: 收集；使…集中
+  pos:
+  - 他动词
+  category: null
+- id: 719
+  kanji: 間違える
+  kana: まちがえる4,3
+  meaning: 弄错；搞错
+  pos:
+  - 他动词
+  category: null
+- id: 720
+  kanji: 遅れる
+  kana: おくれる0
+  meaning: 迟到；延误
+  pos:
+  - 自动词
+  category: null
+- id: 721
+  kanji: 相談
+  kana: そうだん0
+  meaning: 商量；咨询
+  pos:
+  - 名词サ变
+  category: null
+- id: 722
+  kanji: 拾う
+  kana: ひろう0
+  meaning: 捡；拾
+  pos:
+  - 他动词
+  category: null
+- id: 723
+  kanji: 転ぶ
+  kana: ころぶ0
+  meaning: 摔倒；跌倒
+  pos:
+  - 自动词
+  category: null
+- id: 724
+  kanji: 断る
+  kana: ことわる3
+  meaning: 拒绝；谢绝
+  pos:
+  - 他动词
+  category: null
+- id: 725
+  kanji: 負ける
+  kana: まける0
+  meaning: 输；失败
+  pos:
+  - 自动词
+  category: null
+- id: 726
+  kanji: 片付ける
+  kana: かたづける4
+  meaning: 收拾；整理
+  pos:
+  - 他动词
+  category: null
+- id: 727
+  kanji: 財布
+  kana: さいふ0
+  meaning: 钱包
+  pos:
+  - 名词
+  category: null
+- id: 728
+  kanji: 空港
+  kana: くうこう0
+  meaning: 机场
+  pos:
+  - 名词
+  category: null
+- id: 729
+  kanji: 手袋
+  kana: てぶくろ2
+  meaning: 手套
+  pos:
+  - 名词
+  category: null
+- id: 730
+  kanji: 習慣
+  kana: しゅうかん0
+  meaning: 习惯
+  pos:
+  - 名词
+  category: null
+- id: 731
+  kanji: 屋根
+  kana: やね1
+  meaning: 屋顶
+  pos:
+  - 名词
+  category: null
+- id: 732
+  kanji: 切符
+  kana: きっぷ0
+  meaning: 票；车票
+  pos:
+  - 名词
+  category: null
+- id: 733
+  kanji: 値段
+  kana: ねだん0
+  meaning: 价格
+  pos:
+  - 名词
+  category: null
+- id: 734
+  kanji: 機械
+  kana: きかい2
+  meaning: 机器；机械
+  pos:
+  - 名词
+  category: null
+- id: 735
+  kanji: 本棚
+  kana: ほんだな1
+  meaning: 书架
+  pos:
+  - 名词
+  category: null
+- id: 736
+  kanji: 図書館
+  kana: としょかん2
+  meaning: 图书馆
+  pos:
+  - 名词
+  category: null
