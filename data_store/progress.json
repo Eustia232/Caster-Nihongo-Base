@@ -6587,18 +6587,6 @@
     "archived_at": null,
     "archived_reason": null
   },
-  "685": {
-    "stability": 1.4584667270941756,
-    "difficulty": 7.0269895692968385,
-    "due": "2026-12-17T01:08:49.760118Z",
-    "last_review": "2026-12-16T08:08:49.760118Z",
-    "step": null,
-    "state": 3,
-    "consecutive_successes": 0,
-    "archived": false,
-    "archived_at": null,
-    "archived_reason": null
-  },
   "691": {
     "stability": 1.7898403685934863,
     "difficulty": 7.86059935893982,
